@@ -1,0 +1,265 @@
+/* ════════════════════════════════════════════════
+   FUJI RESTAURANT – Dashboard: Luồng vận hành thời gian thực
+   (Sắp tới / Bàn sắp hết thời gian / Cần chú ý)
+   Dùng chung cho Staff Dashboard & Manager Dashboard
+════════════════════════════════════════════════ */
+
+.fuji-flow-section {
+    font-family: var(--fuji-font);
+}
+
+.fuji-flow-title {
+    font-size: var(--fuji-fs-title);
+    font-weight: 700;
+    color: var(--fuji-navy);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.9rem;
+}
+
+.fuji-flow-title i {
+    font-size: var(--fuji-fs-title);
+}
+
+.fuji-flow-row {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1fr;
+    gap: 1rem;
+}
+
+@media (max-width: 1199px) {
+    .fuji-flow-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+.fuji-flow-card {
+    background: var(--fuji-white);
+    border-radius: 16px;
+    box-shadow: var(--fuji-shadow);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.fuji-flow-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.85rem;
+}
+
+.fuji-flow-head-title {
+    font-size: var(--fuji-fs-body);
+    font-weight: 700;
+    color: var(--fuji-navy);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.fuji-flow-badge {
+    background: var(--fuji-gray-100);
+    color: var(--fuji-gray-500);
+    font-size: var(--fuji-fs-meta);
+    font-weight: 700;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    flex-shrink: 0;
+}
+
+.fuji-flow-list {
+    max-height: 17rem;
+    overflow-y: auto;
+}
+
+.fuji-flow-list::-webkit-scrollbar {
+    width: 0.4rem;
+}
+
+.fuji-flow-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.fuji-flow-list::-webkit-scrollbar-thumb {
+    background: #e5e8ec;
+    border-radius: 0.4rem;
+}
+
+.fuji-flow-list::-webkit-scrollbar-thumb:hover {
+    background: #d3d7dd;
+}
+
+.fuji-flow-list {
+    scrollbar-width: thin;
+    scrollbar-color: #e5e8ec transparent;
+}
+
+.fuji-flow-empty {
+    padding: 1.5rem 0.5rem;
+    text-align: center;
+    color: var(--fuji-gray-300);
+    font-size: var(--fuji-fs-sub);
+}
+
+.fuji-flow-empty i {
+    font-size: 1.5rem;
+    display: block;
+    margin-bottom: 0.4rem;
+    color: #d8dbe0;
+}
+
+/* ── Sắp tới ── */
+.fuji-upcoming-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.65rem 0;
+    border-top: 1px solid var(--fuji-gray-100);
+}
+
+.fuji-upcoming-item:first-child {
+    border-top: none;
+}
+
+.fuji-time-chip {
+    background: var(--fuji-coral-light);
+    color: var(--fuji-primary);
+    font-size: var(--fuji-fs-sub);
+    font-weight: 700;
+    padding: 0.4rem 0.55rem;
+    border-radius: 8px;
+    text-align: center;
+    min-width: 3.3rem;
+    flex-shrink: 0;
+}
+
+.fuji-time-chip.overdue {
+    background: var(--fuji-coral);
+    color: var(--fuji-white);
+}
+
+.fuji-upcoming-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.fuji-upcoming-name {
+    font-size: var(--fuji-fs-body);
+    font-weight: 700;
+    color: var(--fuji-navy);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.fuji-upcoming-meta {
+    font-size: var(--fuji-fs-meta);
+    color: var(--fuji-gray-400);
+    margin-top: 0.1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.fuji-upcoming-meta .overdue-text {
+    color: var(--fuji-coral);
+    font-weight: 600;
+}
+
+.fuji-upcoming-table {
+    font-size: var(--fuji-fs-meta);
+    background: #eef1f4;
+    color: var(--fuji-gray-700);
+    padding: 0.22rem 0.55rem;
+    border-radius: 6px;
+    font-weight: 600;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+/* ── Bàn sắp hết thời gian ── */
+.fuji-ending-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem;
+    padding: 0.6rem 0;
+    border-top: 1px solid var(--fuji-gray-100);
+}
+
+.fuji-ending-item:first-child {
+    border-top: none;
+}
+
+.fuji-ending-name {
+    font-size: var(--fuji-fs-body);
+    font-weight: 700;
+    color: var(--fuji-navy);
+}
+
+.fuji-ending-sub {
+    font-size: var(--fuji-fs-meta);
+    color: var(--fuji-gray-400);
+}
+
+.fuji-ending-time {
+    font-size: var(--fuji-fs-meta);
+    font-weight: 700;
+    color: var(--fuji-success);
+    background: #E7FBF0;
+    padding: 0.3rem 0.6rem;
+    border-radius: 8px;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.fuji-ending-time.soon {
+    color: var(--fuji-warning);
+    background: var(--fuji-warning-light);
+}
+
+/* ── Cần chú ý ── */
+.fuji-alert-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: 0.6rem 0;
+    border-top: 1px solid var(--fuji-gray-100);
+}
+
+.fuji-alert-item:first-child {
+    border-top: none;
+}
+
+.fuji-alert-icon {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--fuji-coral-light);
+    color: var(--fuji-coral);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--fuji-fs-body-lg);
+    flex-shrink: 0;
+    margin-top: 0.05rem;
+}
+
+.fuji-alert-name {
+    font-size: var(--fuji-fs-body);
+    font-weight: 700;
+    color: var(--fuji-navy);
+}
+
+.fuji-alert-sub {
+    font-size: var(--fuji-fs-meta);
+    color: var(--fuji-gray-400);
+    margin-top: 0.1rem;
+}
+
+.fuji-alert-sub .phone {
+    color: var(--fuji-gray-700);
+    font-weight: 600;
+}

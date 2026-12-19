@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Booking list – Fuji Staff</title>
+    <link rel="stylesheet" href="../assets/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="../assets/css/app/fuji-tokens.css" />
+    <link rel="stylesheet" href="../assets/css/app/fuji-staff.css" />
+    <link rel="icon" type="image/x-icon" href="../assets/img/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png" />
+    <link rel="expect" href="#fujiTopbarReady" blocking="render" />
+    <link rel="stylesheet" href="../assets/css/app/fuji-board.css" />
+    <link rel="stylesheet" href="../assets/css/app/fuji-modal.css" />
+    <link rel="stylesheet" href="../assets/css/app/fuji-createbooking.css" />
+    <script src="../assets/js/store.js"></script>
+    <script src="../assets/js/demo/fuji-demo.js"></script>
+    <script src="../assets/js/demo/fuji-bookings.js"></script>
+</head>
+<body class="fuji-staff-body" data-controller="BookingManagement" data-title="Booking list">
+<script src="../assets/js/demo/layout-shell.js"></script>
+    <script src="../assets/js/app/fuji-topbar.js"></script>
+    <i id="fujiTopbarReady" hidden></i>
+
+    <main class="fuji-main-content">
+        <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:9999">
+        </div>
+
+        <div class="fuji-board-page" id="boardPage"></div>
+
+        <div class="modal fade gz-modal" id="bcColumnModal" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-md">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title fw-700" id="bcColumnModalTitle">
+                            List
+                        </h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body p-2" id="bcColumnModalBody">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal fade gz-modal" id="createBookingModal" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered" style="max-width:600px;">
+                <div class="modal-content">
+                    <div class="cb-head" id="createBookingModalHeader">
+                        <div class="cb-head-title">
+                            <span class="cb-icon-badge"><i class="bi bi-plus-circle"></i></span>
+                            Create new booking
+                        </div>
+                        <button type="button" class="cb-head-close" data-bs-dismiss="modal">
+                            <i class="bi bi-x-lg"></i>
+                        </button>
+                    </div>
+                    <div id="createBookingModalBody">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script src="../assets/lib/jquery/jquery.min.js"></script>
+<script src="../assets/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/app/fuji-staff.js"></script>
+<script>
+    // Render the toolbar + board for ?date=yyyy-MM-dd&search=... (the Razor view does this on the server)
+    (function () {
+        var qp = new URLSearchParams(location.search);
+        var date = /^\d{4}-\d{2}-\d{2}$/.test(qp.get('date') || '') ? qp.get('date') : window.Fuji.state().date;
+        var search = qp.get('search') || '';
+        window.__boardConfig = { date: date, search: search };
+        document.getElementById('boardPage').innerHTML = window.FujiBookings.boardPageHtml(date, search);
+    })();
+</script>
+<script src="../assets/js/demo/booking-modals.js"></script>
+<script src="../assets/js/app/fuji-board.js"></script>
+<script>
+    (function () {
+
+        // ══════════════════════════════════════════
+        // 1) CREATE BOOKING MODAL + SUCCESS POPUP
+        // ══════════════════════════════════════════
+        var createModalEl  = document.getElementById('createBookingModal');
+        var createHeader   = document.getElementById('createBookingModalHeader');
+        var createBody     = document.getElementById('createBookingModalBody');
+        var btnOpenCreate  = document.getElementById('btnOpenCreateBooking');
+
+        if (createModalEl && btnOpenCreate) {
+            var bsCreateModal = new bootstrap.Modal(createModalEl);
+
+            function initGzSelects(scope) {
+                scope.querySelectorAll('[data-select]').forEach(function (wrap) {
+                    var btn    = wrap.querySelector('.gz-select-btn');
+                    var valEl  = wrap.querySelector('.gz-select-value');
+                    var hidden = wrap.querySelector('input[type="hidden"]');
+                    var list   = wrap.querySelector('.gz-select-list');
+                    if (!btn || !hidden || !list) return;
+
+                    btn.addEventListener('click', function (e) {
+                        e.stopPropagation();
+                        document.querySelectorAll('.gz-select-wrap.is-open').forEach(function (w) {
+                            if (w !== wrap) w.classList.remove('is-open');
+                        });
+                        wrap.classList.toggle('is-open');
+                    });
+
+                    list.querySelectorAll('.gz-select-option').forEach(function (opt) {
+                        opt.addEventListener('click', function () {
+                            hidden.value = opt.dataset.value;
+                            valEl.textContent = opt.textContent;
+                            list.querySelectorAll('.gz-select-option').forEach(function (o) {
+                                o.classList.remove('is-selected');
+                            });
+                            opt.classList.add('is-selected');
+                            wrap.classList.remove('is-open');
+                        });
+                    });
+                });
+
+                document.addEventListener('click', function () {
+                    document.querySelectorAll('.gz-select-wrap.is-open').forEach(function (w) {
+                        w.classList.remove('is-open');
+                    });
+                });
+            }
+
+            // Date changed -> reload the time slots of that date
+            function bindSlotReload(form) {
+                var dateInput = form.querySelector('input[name="BookingDate"]');
+                var wrap      = form.querySelector('[data-select]');
+                if (!dateInput || !wrap) return;
+                var hidden = wrap.querySelector('input[type="hidden"]');
+                var valEl  = wrap.querySelector('.gz-select-value');
+                var list   = wrap.querySelector('.gz-select-list');
+                var ticket = 0;
+
+                function render(slots) {
+                    var keep = slots.indexOf(hidden.value) >= 0 ? hidden.value : (slots[0] || '');
+                    list.innerHTML = '';
+                    slots.forEach(function (s) {
+                        var opt = document.createElement('div');
+                        opt.className = 'gz-select-option' + (s === keep ? ' is-selected' : '');
+                        opt.dataset.value = s;
+                        opt.textContent = s;
+                        opt.addEventListener('click', function () {
+                            hidden.value = s;
+                            valEl.textContent = s;
+                            list.querySelectorAll('.gz-select-option').forEach(function (o) { o.classList.remove('is-selected'); });
+                            opt.classList.add('is-selected');
+                            wrap.classList.remove('is-open');
+                        });
+                        list.appendChild(opt);
+                    });
+                    hidden.value = keep;
+                    valEl.textContent = keep || 'No slots left';
+                }
+
+                function reload() {
+                    if (!dateInput.value) return;
+                    var my = ++ticket;
+                    // Reuse the create-form endpoint (GET /bookingmanagement/create?date=...): it already builds
+                    // the time slots of the chosen date; we only read the slot options from the returned HTML.
+                    fetch(btnOpenCreate.dataset.url + '?date=' + encodeURIComponent(dateInput.value),
+                          { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+                        .then(function (r) { return r.ok ? r.text() : null; })
+                        .then(function (html) {
+                            if (!html || my !== ticket) return;
+                            var doc = new DOMParser().parseFromString(html, 'text/html');
+                            var slots = Array.prototype.map.call(
+                                doc.querySelectorAll('.gz-select-option'),
+                                function (o) { return o.dataset.value; });
+                            render(slots);
+                        })
+                        .catch(function () { /* keep the current list */ });
+                }
+
+                dateInput.addEventListener('change', reload);
+                reload();   // normalise right away: today is past closing -> show "No slots left" instead of 00:00
+            }
+
+            function bindCreateForm() {
+                var form = createBody.querySelector('#createBookingForm');
+                if (!form) return;
+
+                initGzSelects(createBody);
+                bindSlotReload(form);
+
+                var btnCancel = createBody.querySelector('.js-create-cancel');
+                if (btnCancel) {
+                    btnCancel.addEventListener('click', function () { bsCreateModal.hide(); });
+                }
+
+                form.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    var fd = new FormData(form);
+                    var guestName = fd.get('GuestName') || '';
+                    var slot      = fd.get('BookingSlot') || '';
+                    var party     = fd.get('PartySize') || '';
+
+                    fetch(form.action, {
+                        method: 'POST',
+                        headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                        body: fd
+                    }).then(function (res) {
+                        var ct = res.headers.get('content-type') || '';
+                        if (ct.indexOf('application/json') !== -1) {
+                            return res.json().then(function (data) {
+                                if (data.success) {
+                                    showCreateSuccess(guestName, slot, party);
+                                }
+                            });
+                        }
+                        return res.text().then(function (html) {
+                            createBody.innerHTML = html;
+                            bindCreateForm();
+                        });
+                    }).catch(function () {
+                        createBody.innerHTML =
+                            '<div class="text-danger p-3">Something went wrong, please try again.</div>';
+                    });
+                });
+            }
+
+            function showCreateSuccess(guestName, slot, party) {
+                createHeader.style.display = 'none';
+                createBody.innerHTML =
+                    '<div class="gz-success-stage">' +
+                    '<svg width="0" height="0"><defs><linearGradient id="gzSuccessGrad" x1="0%" y1="0%" x2="100%" y2="100%">' +
+                    '<stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#059669"/>' +
+                    '</linearGradient></defs></svg>' +
+                    '<div class="gz-success-card">' +
+                    '<div class="gz-check-wrap"><div class="gz-check-glow"></div>' +
+                    '<svg class="gz-check-svg" viewBox="0 0 100 100">' +
+                    '<circle class="gz-check-circle-bg" cx="50" cy="50" r="46"/>' +
+                    '<circle class="gz-check-circle" cx="50" cy="50" r="46"/>' +
+                    '<path class="gz-check-mark" d="M32 52 L45 65 L70 36"/>' +
+                    '</svg></div>' +
+                    '<div class="gz-success-title">Booking created successfully</div>' +
+                    '<div class="gz-success-sub">Booking for <b>' + window.FujiBookings.esc(guestName) + '</b> · ' +
+                    slot + ' · ' + party + ' guests<br>has been recorded in the system.</div>' +
+                    '<button type="button" class="gz-btn-done" id="btnCreateDone">Done</button>' +
+                    '</div></div>';
+
+                document.getElementById('btnCreateDone').addEventListener('click', function () {
+                    bsCreateModal.hide();
+                    if (window.gzRefreshBoard) window.gzRefreshBoard();
+                });
+            }
+
+            btnOpenCreate.addEventListener('click', function () {
+                createHeader.style.display = '';
+                createBody.innerHTML =
+                    '<div class="text-center py-4"><span class="spinner-border"></span></div>';
+                bsCreateModal.show();
+                fetch(btnOpenCreate.dataset.url, {
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                })
+                    .then(function (res) { return res.text(); })
+                    .then(function (html) {
+                        createBody.innerHTML = html;
+                        bindCreateForm();
+                    })
+                    .catch(function () {
+                        createBody.innerHTML =
+                            '<div class="text-danger p-3">Could not load the form, please try again.</div>';
+                    });
+            });
+        }
+
+        // Opened from the dashboard ("bookings.html?detail=ID") -> open that booking's popup straight away
+        var wantDetail = new URLSearchParams(location.search).get('detail');
+        if (wantDetail && window.gzOpenBookingDetail) window.gzOpenBookingDetail(wantDetail);
+
+    }());
+</script>
+</body>
+</html>

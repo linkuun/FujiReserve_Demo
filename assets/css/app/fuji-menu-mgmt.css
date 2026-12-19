@@ -1,0 +1,727 @@
+/* ════════════════════════════════════════════════
+   FUJI RESTAURANT – Menu Management Stylesheet
+════════════════════════════════════════════════ */
+
+/* ── Category sidebar list ───────────────────── */
+.mm-category-list {
+    padding: 8px 0;
+}
+
+.mm-category-item {
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    border-radius: 0;
+    transition: background .15s;
+}
+
+.mm-category-item:hover {
+    background: var(--fuji-gray-100);
+}
+
+.mm-category-item.is-dragging {
+    opacity: 0.4;
+}
+
+.mm-category-item.drag-over {
+    box-shadow: 0 -2px 0 var(--fuji-coral) inset;
+}
+
+.mm-category-item:hover .mm-category-actions {
+    opacity: 1;
+}
+
+.mm-category-item--active {
+    background: var(--fuji-primary-light);
+    border-left: 3px solid var(--fuji-primary);
+}
+
+.mm-category-item--active .mm-category-name {
+    color: var(--fuji-primary);
+    font-weight: 600;
+}
+
+.mm-category-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+    padding: 10px 4px;
+    text-decoration: none;
+    gap: 8px;
+    min-width: 0;
+}
+
+.mm-category-name {
+    font-size: var(--fuji-fs-body);
+    font-weight: 500;
+    color: var(--fuji-gray-900);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mm-category-count {
+    font-size: var(--fuji-fs-meta);
+    background: var(--fuji-gray-100);
+    color: var(--fuji-gray-600);
+    border-radius: 10px;
+    padding: 1px 7px;
+    flex-shrink: 0;
+    font-weight: 600;
+}
+
+.mm-drag-handle {
+    color: var(--fuji-gray-300);
+    cursor: grab;
+    padding: 0 4px 0 0;
+    flex-shrink: 0;
+}
+
+.mm-category-item--active .mm-category-count {
+    background: var(--fuji-primary-light);
+    color: var(--fuji-primary);
+}
+
+.mm-category-actions {
+    display: flex;
+    gap: 2px;
+    opacity: 0;
+    transition: opacity .15s;
+    flex-shrink: 0;
+}
+
+.mm-action-btn {
+    width: 26px;
+    height: 26px;
+    border: none;
+    background: none;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--fuji-fs-sub);
+    color: var(--fuji-gray-600);
+    cursor: pointer;
+    text-decoration: none;
+    transition: background .15s, color .15s;
+}
+
+.mm-action-btn:hover {
+    background: var(--fuji-gray-200);
+    color: var(--fuji-gray-900);
+}
+
+.mm-action-btn--danger:hover {
+    background: var(--fuji-danger-light);
+    color: var(--fuji-danger);
+}
+
+/* ── Image thumbnail in table ────────────────── */
+.mm-thumb {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--fuji-gray-100);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: var(--fuji-gray-400);
+    font-size: 20px;
+    border: 1px solid var(--fuji-gray-200);
+}
+
+.mm-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ── Description truncate ────────────────────── */
+.mm-desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    max-width: 300px;
+}
+
+/* ── Image preview (item edit) – giống .settings-img-preview ── */
+.mm-img-preview {
+    width: 100%;
+    height: 140px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px dashed var(--fuji-gray-200);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--fuji-gray-100);
+    position: relative;
+}
+
+.mm-img-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.mm-img-placeholder {
+    color: var(--fuji-gray-400);
+    font-size: 28px;
+}
+
+.mm-img-label {
+    font-size: var(--fuji-fs-sub);
+    color: var(--fuji-gray-400);
+    margin-top: 4px;
+    position: absolute;
+    bottom: 10px;
+}
+
+/* ── Giá tiền + nút ẩn/hiện trong bảng món ─────── */
+.mm-price {
+    color: var(--fuji-coral);
+    font-weight: 700;
+}
+
+.mm-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    border: none;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: var(--fuji-fs-meta);
+    font-weight: 600;
+    cursor: pointer;
+    background: var(--fuji-gray-100);
+    color: var(--fuji-gray-500);
+}
+
+.mm-toggle-btn.is-on {
+    background: var(--fuji-success-light);
+    color: var(--fuji-success-dark);
+}
+
+/* ── Kéo-thả hàng món ăn trong bảng ─────────────── */
+.mm-item-row[draggable="true"] {
+    cursor: grab;
+}
+
+.mm-item-row.is-dragging {
+    opacity: 0.4;
+}
+
+.mm-item-row.drag-over {
+    box-shadow: 0 -2px 0 var(--fuji-coral) inset;
+}
+
+/* ── Modal Thêm/Sửa danh mục + món ăn ────────────
+   Đồng bộ card "Thông tin cơ bản" (fuji-settings.css).
+   html font-size = 12px nên dùng px, KHÔNG dùng rem. */
+.mm-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px 8px;
+    border-bottom: 0;
+    background: transparent;
+}
+
+.mm-head-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: var(--fuji-fs-title);
+    font-weight: 700;
+    color: var(--staff-text);
+    margin: 0;
+}
+
+.mm-icon-badge {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: var(--fuji-coral-light);
+    color: var(--fuji-coral);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.mm-head-close {
+    background: var(--fuji-gray-100);
+    border: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    color: #888;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--fuji-fs-body);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.mm-head-close:hover {
+    background: #e2e5e9;
+    color: #555;
+}
+
+.mm-form-body {
+    padding: 20px;
+    max-height: 72vh;
+    overflow-y: auto;
+}
+
+.mm-form-cols {
+    display: flex;
+    gap: 24px;
+}
+
+.mm-col {
+    flex: 1;
+    min-width: 0;
+}
+
+.mm-row-2 {
+    display: flex;
+    gap: 12px;
+}
+
+.mm-row-2>.mm-field {
+    flex: 1;
+    min-width: 0;
+}
+
+.mm-field {
+    margin-bottom: 12px;
+}
+
+.mm-field-label {
+    font-size: var(--fuji-fs-body);
+    font-weight: 600;
+    color: var(--fuji-gray-900);
+    margin-bottom: 6px;
+    display: block;
+}
+
+.mm-input-wrap {
+    position: relative;
+}
+
+.mm-input-wrap .mm-field-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--fuji-gray-300);
+    font-size: 16px;
+    pointer-events: none;
+}
+
+.mm-input-wrap input,
+.mm-input-wrap select {
+    display: block;
+    width: 100%;
+    height: 46px;
+    border: none;
+    border-radius: 999px;
+    background: var(--fuji-gray-100);
+    padding: 0 16px 0 42px;
+    font-size: var(--fuji-fs-title);
+    font-family: inherit;
+    color: #1e293b;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.mm-input-wrap select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23adb5bd' stroke-width='1.5' fill='none' fill-rule='evenodd'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+}
+
+.mm-input-wrap input:focus,
+.mm-input-wrap select:focus {
+    background-color: #ffffff;
+    box-shadow: var(--fuji-focus-ring);
+}
+
+.mm-input-wrap .mm-unit-suffix {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--fuji-gray-400);
+    font-size: var(--fuji-fs-body);
+    pointer-events: none;
+}
+
+.mm-textarea-wrap textarea {
+    display: block;
+    width: 100%;
+    min-height: 96px;
+    border: none;
+    border-radius: 12px;
+    background: var(--fuji-gray-100);
+    padding: 12px 16px;
+    font-size: var(--fuji-fs-title);
+    font-family: inherit;
+    color: #1e293b;
+    outline: none;
+    resize: vertical;
+}
+
+.mm-textarea-wrap textarea:focus {
+    background-color: #ffffff;
+    box-shadow: var(--fuji-focus-ring);
+}
+
+/* Radio Hiển thị / Ẩn – tự định nghĩa ở đây để không phụ thuộc
+   fuji-tablemanagement.css (file đó không được load ở trang Menu) */
+.mm-visibility-row {
+    display: flex;
+    gap: 8px;
+}
+
+.mm-visibility-row .fuji-radio-card {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    height: 46px;
+    margin: 0;
+    padding: 0 16px;
+    min-height: 0;
+    background: var(--fuji-gray-100);
+    border: 1.5px solid transparent;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+}
+
+.mm-visibility-row .fuji-radio-card:has(.form-check-input:checked) {
+    border-color: var(--fuji-coral);
+    background: var(--fuji-coral-light);
+}
+
+.mm-visibility-row .fuji-radio-card .form-check-input {
+    display: none;
+}
+
+.mm-visibility-row .fuji-radio-card .form-check-label {
+    cursor: pointer;
+    font-size: var(--fuji-fs-title);
+    font-weight: 500;
+    color: #1e293b;
+    margin: 0;
+    line-height: 46px;
+}
+
+/* ── Upload ảnh dạng nút bấm thay vì input file mặc định ── */
+.mm-upload-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.mm-upload-btn {
+    height: 36px;
+    padding: 0 16px;
+    border: 1.5px solid var(--fuji-gray-200);
+    background: var(--fuji-white);
+    border-radius: 999px;
+    color: var(--fuji-gray-600);
+    font-size: var(--fuji-fs-body);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.mm-upload-btn:hover {
+    background: var(--fuji-gray-100);
+}
+
+.mm-upload-hint {
+    font-size: var(--fuji-fs-sub);
+    color: var(--fuji-gray-400);
+}
+
+.mm-btn-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.mm-btn-cancel {
+    flex: 1;
+    height: 46px;
+    border: 1.5px solid var(--fuji-gray-200);
+    background: var(--fuji-white);
+    border-radius: 999px;
+    color: var(--fuji-gray-600);
+    font-size: var(--fuji-fs-title);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.mm-btn-cancel:hover {
+    background: var(--fuji-gray-100);
+}
+
+.mm-btn-submit {
+    flex: 2;
+    height: 46px;
+    border: none;
+    border-radius: 999px;
+    background: var(--fuji-coral);
+    color: var(--fuji-white);
+    font-size: var(--fuji-fs-title);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: var(--fuji-shadow-primary);
+}
+
+.mm-btn-submit:hover {
+    background: var(--fuji-coral-dark);
+    color: var(--fuji-white);
+}
+
+/* ── Modal xác nhận (thay confirm() gốc) ───────── */
+.mm-confirm-body {
+    padding: 24px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+}
+
+.mm-confirm-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--fuji-warning-light);
+    color: var(--fuji-warning);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.mm-confirm-msg {
+    font-size: var(--fuji-fs-title);
+    font-weight: 600;
+    color: var(--staff-text);
+    line-height: 1.5;
+}
+
+.mm-confirm-btn-row {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    margin-top: 4px;
+}
+
+.mm-btn-confirm {
+    flex: 1;
+    height: 46px;
+    border: none;
+    border-radius: 999px;
+    background: var(--fuji-coral);
+    color: var(--fuji-white);
+    font-size: var(--fuji-fs-title);
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--fuji-shadow-primary);
+}
+
+.mm-btn-confirm:hover {
+    background: var(--fuji-coral-dark);
+}
+
+/* ════════════════════════════════════════════════
+   BỐ CỤC TRANG THỰC ĐƠN — kiểu card thoáng (như Dashboard),
+   vừa khít màn hình: trang không cuộn, chỉ danh sách bên trong cuộn.
+   132px = topbar 64 + padding trên 28 + padding dưới 40 (xem .fuji-main-content).
+════════════════════════════════════════════════ */
+.mm-card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: var(--fuji-white);
+    border-radius: 16px;
+    box-shadow: var(--fuji-shadow);
+    padding: 8px 0 12px;
+    overflow: hidden;
+}
+
+.mm-card-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px 10px;
+}
+
+.mm-card-head .fuji-card-title {
+    flex: 1;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.mm-card-head .fuji-card-title i {
+    color: var(--fuji-primary);
+}
+
+.mm-count-chip {
+    font-size: var(--fuji-fs-meta);
+    font-weight: 600;
+    background: var(--fuji-gray-100);
+    color: var(--fuji-gray-600);
+    border-radius: var(--fuji-radius-pill);
+    padding: 2px 9px;
+}
+
+.mm-add-btn {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: var(--fuji-radius-pill);
+    background: var(--fuji-primary);
+    color: var(--fuji-white);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--fuji-fs-body);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background .15s;
+}
+
+.mm-add-btn:hover {
+    background: var(--fuji-primary-dark);
+}
+
+/* Vùng cuộn bên trong card: thanh cuộn mảnh, chỉ hiện khi rê chuột */
+.mm-card-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+}
+
+.mm-card-scroll:hover {
+    scrollbar-color: rgba(100, 116, 139, .35) transparent;
+}
+
+.mm-card-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+
+.mm-card-scroll::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 3px;
+}
+
+.mm-card-scroll:hover::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, .35);
+}
+
+@media (min-width: 992px) {
+    .mm-layout {
+        height: calc(100vh - 132px);
+        min-height: 480px;
+    }
+
+    .mm-layout>[class*="col-"] {
+        height: 100%;
+    }
+}
+
+@media (max-width: 991.98px) {
+    .mm-layout>[class*="col-"] {
+        margin-bottom: 16px;
+    }
+
+    .mm-card-scroll {
+        max-height: 60vh;
+    }
+}
+
+/* ── Danh mục: khối bo tròn, số đếm thẳng cột, nút sửa/xoá đè lên số khi rê chuột ── */
+.mm-page .mm-category-list {
+    padding: 4px 0;
+}
+
+.mm-page .mm-category-item {
+    position: relative;
+    height: 44px;
+    margin: 0 12px;
+    padding: 0 8px 0 4px;
+    border-radius: 10px;
+}
+
+.mm-page .mm-category-item--active {
+    border-left: 0;
+}
+
+.mm-page .mm-category-link {
+    padding: 0 4px;
+    height: 100%;
+}
+
+.mm-page .mm-category-count {
+    min-width: 30px;
+    text-align: center;
+}
+
+.mm-page .mm-category-actions {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.mm-page .mm-category-item:hover .mm-category-count {
+    visibility: hidden;
+}
+
+/* ── Bảng món ăn: hàng 72px, tiêu đề cột dính khi cuộn, ít đường kẻ ── */
+.mm-page .fuji-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--fuji-white);
+    border-bottom: 1px solid #f1f5f9;
+    padding: 8px 16px;
+}
+
+.mm-page .fuji-table tbody td {
+    height: 72px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.mm-page .fuji-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.mm-item-name{font-size:var(--fuji-fs-body);font-weight:500}

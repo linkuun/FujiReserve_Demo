@@ -1,0 +1,259 @@
+/* ════════════════════════════════════════════════
+   FUJI RESTAURANT – Modal Walk-in
+   Đồng bộ với card "Thông tin cơ bản" (fuji-settings.css)
+   Lưu ý: html font-size = 12px nên dùng px, KHÔNG dùng rem.
+════════════════════════════════════════════════ */
+
+/* Header giống .fuji-card-header */
+.wi-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: clamp(12px, 2.2vh, 18px) 20px 8px;
+    border-bottom: 0;
+    background: transparent;
+}
+
+.wi-head-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--staff-text);
+    margin: 0;
+}
+
+.wi-icon-badge {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: var(--fuji-primary-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--fuji-primary);
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.wi-head-close {
+    background: var(--fuji-gray-100);
+    border: none;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    color: #888;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.wi-head-close:hover {
+    background: #e2e5e9;
+    color: #555;
+}
+
+/* Hàng chip thông tin (số người / tầng / khung giờ) */
+.wi-chip-strip {
+    padding: clamp(10px, 1.8vh, 20px) 20px 0;
+}
+
+.wi-chip-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.wi-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--fuji-gray-100);
+    border-radius: 999px;
+    padding: 0 16px;
+    height: 34px;
+    font-size: 14px;
+    color: var(--fuji-gray-900);
+    font-weight: 500;
+}
+
+.wi-chip-bar {
+    width: 2px;
+    height: 10px;
+    background: rgba(var(--fuji-primary-rgb), .35);
+    border-radius: 2px;
+    align-self: center;
+    flex-shrink: 0;
+}
+
+.wi-body {
+    padding: clamp(10px, 1.8vh, 20px);
+}
+
+.wi-row-2 {
+    display: flex;
+    gap: 12px;
+}
+
+.wi-row-2>.wi-field {
+    flex: 1;
+    min-width: 0;
+}
+
+.wi-field {
+    margin-bottom: clamp(6px, 1.4vh, 12px);
+}
+
+.wi-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--fuji-gray-900);
+    margin-bottom: 6px;
+    display: block;
+}
+
+.wi-opt {
+    font-weight: 400;
+    color: var(--fuji-gray-300);
+}
+
+/* Stepper số người */
+.wi-stepper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.wi-btn-step {
+    width: clamp(38px, 5.6vh, 46px);
+    height: clamp(38px, 5.6vh, 46px);
+    border-radius: 999px;
+    border: none;
+    background: var(--fuji-gray-100);
+    color: var(--fuji-primary);
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.wi-btn-step:hover {
+    background: var(--fuji-primary-light);
+}
+
+.wi-party-display {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+    background: var(--fuji-gray-100);
+    border: none;
+    border-radius: 999px;
+    height: clamp(38px, 5.6vh, 46px);
+    font-size: 15px;
+    font-weight: 600;
+    color: #1e293b;
+    outline: none;
+    -moz-appearance: textfield;
+}
+
+.wi-party-display:focus {
+    background: #ffffff;
+    box-shadow: var(--fuji-focus-ring);
+}
+
+.wi-party-display::-webkit-outer-spin-button,
+.wi-party-display::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.wi-hint {
+    font-size: 12px;
+    color: var(--fuji-gray-400);
+    margin-top: 6px;
+}
+
+/* Input có icon (SĐT, Tên khách) */
+.wi-input-wrap {
+    position: relative;
+}
+
+.wi-input-wrap .wi-field-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--fuji-gray-300);
+    font-size: 16px;
+    pointer-events: none;
+}
+
+.wi-input-wrap input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: clamp(38px, 5.6vh, 46px);
+    border: none;
+    border-radius: 999px;
+    background: var(--fuji-gray-100);
+    padding: 0 16px 0 42px;
+    font-size: 15px;
+    font-family: inherit;
+    color: #1e293b;
+    outline: none;
+}
+
+.wi-input-wrap input:focus {
+    background: #ffffff;
+    box-shadow: var(--fuji-focus-ring);
+}
+
+.wi-btn-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.wi-btn-confirm {
+    flex: 2;
+    height: clamp(38px, 5.8vh, 46px);
+    border: none;
+    border-radius: 999px;
+    background: var(--fuji-primary-gradient);
+    color: var(--fuji-white);
+    font-size: 15px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: var(--fuji-shadow-primary);
+}
+
+.wi-btn-confirm:hover {
+    background: var(--fuji-primary-gradient);
+    opacity: .92;
+}
+
+.wi-btn-cancel {
+    flex: 1;
+    height: clamp(38px, 5.8vh, 46px);
+    border: 1.5px solid var(--fuji-gray-200);
+    background: var(--fuji-white);
+    border-radius: 999px;
+    color: var(--fuji-gray-600);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.wi-btn-cancel:hover {
+    background: var(--fuji-gray-100);
+}

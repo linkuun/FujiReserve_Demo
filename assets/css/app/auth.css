@@ -1,0 +1,215 @@
+/* ── Variables ──────────────────────────────────────────── */
+:root {
+    --fuji-bg: #f5f0eb;
+    --fuji-card-shadow: 0 8px 32px rgba(0, 0, 0, 0.10);
+    --fuji-radius: 16px;
+}
+
+/* ── Page background ────────────────────────────────────── */
+.fuji-auth-body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--fuji-font);
+}
+
+/* ── Wrapper ────────────────────────────────────────────── */
+.fuji-auth-wrapper {
+    width: 100%;
+    padding: 24px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+/* ── Card ───────────────────────────────────────────────── */
+.fuji-auth-card {
+    background: #ffffff;
+    border-radius: var(--fuji-radius);
+    box-shadow: var(--fuji-card-shadow);
+    padding: 48px 40px 32px;
+    width: 100%;
+    max-width: 420px;
+}
+
+/* ── Header ─────────────────────────────────────────────── */
+.fuji-auth-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.fuji-auth-logo {
+    width: 72px;
+    height: 72px;
+    background: transparent;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+}
+
+.fuji-auth-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+.fuji-logo-icon {
+    font-size: 36px;
+    line-height: 1;
+}
+
+.fuji-auth-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-bottom: 4px;
+}
+
+.fuji-auth-subtitle {
+    font-size: 14px;
+    color: var(--fuji-gray-600);
+    margin: 0;
+}
+
+/* ── Form controls ──────────────────────────────────────── */
+.form-label {
+    font-size: 14px;
+    color: var(--fuji-gray-900);
+    margin-bottom: 6px;
+}
+
+.fuji-input-wrap {
+    position: relative;
+}
+
+.fuji-input-wrap .fuji-input-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #adb5bd;
+    font-size: 16px;
+    pointer-events: none;
+}
+
+.fuji-input-wrap .fuji-input {
+    display: block;
+    width: 100%;
+    height: 46px;
+    padding: 0 16px 0 42px;
+    border: none;
+    border-radius: 999px;
+    background: var(--fuji-gray-100);
+    font-size: 15px;
+}
+
+.fuji-input-wrap .fuji-input:focus {
+    background: #ffffff;
+    box-shadow: var(--fuji-focus-ring);
+    outline: none;
+}
+
+/* Chặn Chrome tô nền xanh/vàng riêng khi autofill (ghi đè nền xám của mình) */
+.fuji-input-wrap .fuji-input:-webkit-autofill,
+.fuji-input-wrap .fuji-input:-webkit-autofill:hover,
+.fuji-input-wrap .fuji-input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 1000px #f3f4f6 inset;
+    box-shadow: 0 0 0 1000px #f3f4f6 inset;
+    -webkit-text-fill-color: #1a1a2e;
+    transition: background-color 999999s ease-in-out 0s;
+}
+
+.fuji-input-toggle {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #adb5bd;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fuji-input-toggle:hover {
+    color: var(--fuji-primary);
+    background: #f8f0ef;
+}
+
+/* Ô mật khẩu có nút mắt bên phải -> chừa thêm chỗ */
+#passwordInput.fuji-input {
+    padding-right: 44px;
+}
+
+/* ── Error alert (icon + text căn hàng ngang, không bullet) ── */
+.fuji-auth-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: #fdecea;
+    border: 1px solid #f5c6c2;
+    border-radius: 12px;
+    padding: 14px 40px 14px 16px;
+    margin-bottom: 24px;
+    position: relative;
+    color: var(--fuji-primary-dark);
+    font-size: 14px;
+}
+
+.fuji-auth-alert-icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: var(--fuji-primary);
+}
+
+.fuji-auth-alert-text {
+    flex: 1;
+}
+
+.fuji-auth-alert .btn-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+}
+
+/* ── Primary button ─────────────────────────────────────── */
+.btn-fuji {
+    background: linear-gradient(135deg, var(--fuji-primary), var(--fuji-primary-dark));
+    border: none;
+    color: #ffffff;
+    border-radius: 999px;
+    font-size: 15px;
+    transition: opacity .2s, transform .1s;
+}
+
+.btn-fuji:hover {
+    color: #ffffff;
+    opacity: .92;
+    transform: translateY(-1px);
+}
+
+.btn-fuji:active {
+    transform: translateY(0);
+}
+
+/* ── Footer ─────────────────────────────────────────────── */
+.fuji-auth-footer {
+    text-align: center;
+    font-size: 12px;
+    color: #adb5bd;
+    margin-top: 28px;
+    margin-bottom: 0;
+}
+
+.fuji-auth-back{display:block;margin-top:16px;text-align:center;padding:10px;border:1.5px solid var(--fuji-primary);border-radius:999px;color:var(--fuji-primary);font-size:15px;font-weight:600;text-decoration:none;transition:background .2s,color .2s}
+.fuji-auth-back:hover{background:var(--fuji-primary);color:#fff}

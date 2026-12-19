@@ -1,0 +1,170 @@
+/* ════════════════════════════════════════════════
+   FUJI RESTAURANT – Dashboard: Xu hướng & phân tích
+   (Biểu đồ Tuần/Tháng + Giờ cao điểm hôm nay)
+   Dùng chung cho Staff Dashboard & Manager Dashboard
+════════════════════════════════════════════════ */
+
+.fuji-trend-row {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 1rem;
+    font-family: var(--fuji-font);
+}
+
+@media (max-width: 1199px) {
+    .fuji-trend-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+.fuji-trend-card {
+    background: var(--fuji-white);
+    border-radius: 16px;
+    box-shadow: var(--fuji-shadow);
+    padding: 20px;
+    position: relative;
+}
+
+.fuji-trend-tooltip {
+    display: none;
+    position: absolute;
+    z-index: 20;
+    background: var(--fuji-navy);
+    color: var(--fuji-white);
+    border-radius: 8px;
+    padding: 0.6rem 0.8rem;
+    font-size: var(--fuji-fs-meta);
+    line-height: 1.5;
+    pointer-events: none;
+    box-shadow: var(--fuji-shadow-lg);
+    white-space: nowrap;
+}
+
+.fuji-trend-tooltip-label {
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+    color: var(--fuji-white);
+}
+
+.fuji-trend-tooltip-row {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: #d8dbe0;
+}
+
+.fuji-trend-tooltip-row b {
+    color: var(--fuji-white);
+    margin-left: auto;
+    padding-left: 0.6rem;
+}
+
+.fuji-trend-tooltip .dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.fuji-trend-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-bottom: 1rem;
+}
+
+.fuji-trend-legend {
+    display: flex;
+    gap: 1.3rem;
+    flex-wrap: wrap;
+}
+
+.fuji-trend-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--fuji-fs-sub);
+    font-weight: 700;
+    color: var(--fuji-navy);
+}
+
+.fuji-trend-dot {
+    width: 0.72rem;
+    height: 0.72rem;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.fuji-period-tabs {
+    display: flex;
+    background: var(--fuji-gray-100);
+    border-radius: 8px;
+    padding: 0.2rem;
+    height: fit-content;
+}
+
+.fuji-period-tabs button {
+    border: none;
+    background: none;
+    padding: 0.4rem 1rem;
+    font-size: var(--fuji-fs-sub);
+    font-weight: 600;
+    color: var(--fuji-gray-400);
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.fuji-period-tabs button.active {
+    background: var(--fuji-white);
+    color: var(--fuji-navy);
+    box-shadow: var(--fuji-shadow-sm);
+}
+
+.fuji-trend-svg {
+    width: 100%;
+    min-height: 15rem;
+}
+
+/* ── Giờ cao điểm hôm nay ── */
+.fuji-heat-card {
+    background: var(--fuji-white);
+    border-radius: 16px;
+    box-shadow: var(--fuji-shadow);
+    padding: 20px;
+    font-family: var(--fuji-font);
+}
+
+.fuji-heat-sub {
+    font-size: var(--fuji-fs-sub);
+    color: var(--fuji-gray-400);
+    margin-bottom: 0.7rem;
+}
+
+.fuji-heat-grid {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 0.4rem;
+}
+
+.fuji-heat-cell {
+    aspect-ratio: 1;
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--fuji-fs-meta);
+    font-weight: 700;
+}
+
+.fuji-heat-labels {
+    margin-top: 0.3rem;
+}
+
+.fuji-heat-hour {
+    font-size: var(--fuji-fs-meta);
+    color: var(--fuji-gray-300);
+    text-align: center;
+}

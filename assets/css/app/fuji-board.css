@@ -1,0 +1,392 @@
+/* ════════════════════════════════════════════════
+   FUJI RESTAURANT – Booking Board (Kanban) Stylesheet
+   Đồng bộ font Inter + bảng màu pastel với Dashboard
+════════════════════════════════════════════════ */
+
+.fuji-board-page {
+    font-family: var(--fuji-font);
+    font-size: 12px;
+}
+
+/* ── Toolbar trên cùng ───────────────────────────── */
+.bc-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-bottom: 1.2rem;
+}
+
+.bc-count-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--fuji-white);
+    border-radius: 999px;
+    padding: 0.5rem 1rem 0.5rem 0.6rem;
+    box-shadow: 0 0.2rem 0.8rem rgba(20, 20, 40, .05);
+}
+
+.bc-count-badge .num-circle {
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--fuji-primary-soft), var(--fuji-coral));
+    color: var(--fuji-white);
+    font-weight: 800;
+    font-size: var(--fuji-fs-body);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.bc-count-badge .label {
+    font-size: var(--fuji-fs-body);
+    font-weight: 600;
+    color: var(--fuji-gray-700);
+    white-space: nowrap;
+}
+
+.bc-toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+/* ── Date nav ────────────────────────────────────── */
+.bc-date-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    background: var(--fuji-white);
+    border-radius: 999px;
+    padding: 0.3rem;
+    box-shadow: 0 0.2rem 0.8rem rgba(20, 20, 40, .05);
+}
+
+.bc-date-nav .bc-date-btn {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    border: none;
+    background: var(--fuji-gray-100);
+    color: var(--fuji-gray-700);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--fuji-fs-body);
+    text-decoration: none;
+}
+
+.bc-date-nav .bc-date-btn:hover {
+    background: var(--fuji-coral-light);
+    color: var(--fuji-coral);
+}
+
+.bc-date-form {
+    width: 130px;
+}
+
+.bc-date-form input {
+    border: none;
+    background: transparent;
+    font-size: var(--fuji-fs-body);
+    font-weight: 600;
+    font-family: inherit;
+    text-align: center;
+    outline: none;
+}
+
+/* ── Ô tìm kiếm ──────────────────────────────────── */
+.bc-search-wrap {
+    position: relative;
+}
+
+.bc-search-wrap i.bc-search-icon {
+    position: absolute;
+    left: 0.9rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--fuji-gray-300);
+    font-size: var(--fuji-fs-body);
+    pointer-events: none;
+}
+
+.bc-search-wrap input {
+    width: 180px;
+    height: 2.6rem;
+    border: none;
+    border-radius: 999px;
+    background: var(--fuji-white);
+    box-shadow: 0 0.2rem 0.8rem rgba(20, 20, 40, .05);
+    padding: 0 2.3rem;
+    font-size: var(--fuji-fs-body);
+    font-family: inherit;
+    outline: none;
+}
+
+.bc-search-wrap input:focus {
+    background: var(--fuji-white);
+    box-shadow: 0 0 0 3px rgba(var(--fuji-primary-rgb), .12);
+}
+
+.bc-search-clear {
+    position: absolute;
+    right: 0.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1.7rem;
+    height: 1.7rem;
+    border-radius: 50%;
+    border: none;
+    background: #e9ebee;
+    color: var(--fuji-gray-500);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+/* ── Nút tạo booking ─────────────────────────────── */
+.bc-btn-create {
+    height: 2.6rem;
+    padding: 0 1.2rem;
+    border: none;
+    border-radius: 999px;
+    background: var(--fuji-coral);
+    color: var(--fuji-white);
+    font-size: var(--fuji-fs-body);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    cursor: pointer;
+    box-shadow: 0 0.35rem 1rem rgba(var(--fuji-primary-rgb), .28);
+}
+
+.bc-btn-create:hover {
+    color: var(--fuji-white);
+    background: var(--fuji-coral-dark);
+}
+
+/* ── Board layout ─────────────────────────────────── */
+.bc-board {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.75rem;
+    align-items: start;
+    width: 100%;
+}
+
+/* ── Column (tinted panel) ────────────────────────── */
+.bc-column {
+    background: #f4f6fa;
+    border: 1px solid #dde2ea;
+    border-radius: 1rem;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.bc-column-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 0.85rem 0.3rem;
+    flex-shrink: 0;
+}
+
+.bc-column-dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--c);
+    flex: none;
+}
+
+.bc-column-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: #111827;
+}
+
+.bc-column-count {
+    margin-left: auto;
+    font-size: 12px;
+    font-weight: 600;
+    color: #5b6472;
+    background: #e8ecf3;
+    border-radius: 999px;
+    padding: 0.05rem 0.55rem;
+}
+
+.bc-header-sky    { --c: #2f6fed; }
+.bc-header-violet { --c: #7c4dff; }
+.bc-header-gold   { --c: #e0950f; }
+.bc-header-red    { --c: #dc2626; }
+.bc-header-mint   { --c: #16a34a; }
+.bc-header-rose   { --c: #e11d48; }
+
+.bc-column-body {
+    height: 26.5rem;
+    overflow-y: auto;
+    padding: 0.45rem 0.6rem 0.7rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: #d5dbe5 transparent;
+}
+
+.bc-column-body::-webkit-scrollbar {
+    width: 0.4rem;
+}
+
+.bc-column-body::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.bc-column-body::-webkit-scrollbar-thumb {
+    background: #d5dbe5;
+    border-radius: 0.4rem;
+}
+
+/* Wide screens (6 columns, 1 row): columns fill the page height.
+   240px = topbar + top padding + toolbar + column header + bottom padding. */
+@media (min-width: 1301px) {
+    .bc-column-body {
+        height: calc(100vh - 240px);
+        min-height: 26.5rem;
+    }
+}
+
+/* ── Empty state ──────────────────────────────────── */
+.bc-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 2.2rem 1rem;
+    color: #9aa3b2;
+    font-size: 14px;
+    text-align: center;
+}
+
+.bc-empty i {
+    font-size: 14px;
+}
+
+/* ── Card ─────────────────────────────────────────── */
+.bc-card {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    background: #fff;
+    border: 1px solid #e8ebf1;
+    border-radius: 12px;
+    padding: 11px 12px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color .15s, box-shadow .15s;
+}
+
+.bc-card:hover {
+    border-color: #cdd5e1;
+    box-shadow: 0 2px 10px rgba(16, 24, 40, .07);
+}
+
+.bc-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+
+.bc-card-time {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #111827;
+    font-variant-numeric: tabular-nums;
+}
+
+.bc-card-time.is-late {
+    color: #b91c1c;
+}
+
+.bc-card-duration {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.bc-duration-sky    { background: #e8f0fe; color: #1d4ed8; }
+.bc-duration-violet { background: #efe9ff; color: #5b34d6; }
+.bc-duration-gold   { background: #fff3da; color: #9a5b00; }
+.bc-duration-red    { background: #fdecec; color: #b91c1c; }
+.bc-duration-mint   { background: #e6f6ec; color: #15753c; }
+.bc-duration-rose   { background: #eef0f4; color: #5b6472; }
+.bc-duration-noshow { background: #fff; color: #b91c1c; box-shadow: inset 0 0 0 1px #f2b8b8; }
+
+.bc-card-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: #111827;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.bc-card-meta {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: #5b6472;
+}
+
+.bc-card-table {
+    font-weight: 600;
+    color: #1f2937;
+    background: #f0f2f6;
+    border-radius: 5px;
+    padding: 1px 6px;
+}
+
+.bc-card-phone {
+    font-size: 12px;
+    color: #7a8393;
+}
+
+.bc-card-note {
+    margin-top: 2px;
+    padding-top: 7px;
+    border-top: 1px solid #eceff4;
+    font-size: 12px;
+    color: #5b6472;
+    line-height: 1.35;
+}
+
+/* ── Responsive ──────────────────────────────────── */
+@media (max-width: 1300px) {
+    .bc-board {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 760px) {
+    .bc-board {
+        grid-template-columns: 1fr;
+    }
+
+    .bc-column-body {
+        height: auto;
+        max-height: 25rem;
+    }
+}

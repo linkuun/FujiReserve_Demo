@@ -1,0 +1,190 @@
+/* ════════════════════════════════════════════════
+   FUJI RESTAURANT – Dashboard KPI cards (pastel, Inter)
+   Dùng chung cho Staff Dashboard & Manager Dashboard
+════════════════════════════════════════════════ */
+
+.fuji-kpi-row {
+    font-family: var(--fuji-font);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+
+@media (max-width: 1199px) {
+    .fuji-kpi-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 575px) {
+    .fuji-kpi-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+.fuji-kpi-card {
+    background: var(--fuji-white);
+    border-radius: var(--fuji-radius);
+    box-shadow: var(--fuji-shadow);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    justify-content: space-between;
+}
+
+.fuji-kpi-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.fuji-kpi-label {
+    font-size: var(--fuji-fs-meta);
+    font-weight: 600;
+    color: var(--fuji-gray-600);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+}
+
+.fuji-kpi-value {
+    font-size: var(--fuji-fs-hero);
+    font-weight: 700;
+    color: var(--fuji-navy);
+    line-height: 1;
+}
+
+/* ════════════════════════════════════════════════
+   CARD SỐ LIỆU (kiểu 1C): nhãn viết hoa + chip tăng/giảm,
+   số lớn, biểu đồ nhỏ, ghi chú. Dùng ở Dashboard và Báo cáo.
+════════════════════════════════════════════════ */
+.fuji-kpi-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: var(--fuji-fs-meta);
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: var(--fuji-radius-pill);
+    background: var(--fuji-gray-100);
+    color: var(--fuji-gray-600);
+    white-space: nowrap;
+}
+
+.fuji-kpi-chip.up {
+    background: var(--fuji-success-light);
+    color: var(--fuji-success-dark);
+}
+
+.fuji-kpi-chip.down {
+    background: var(--fuji-primary-light);
+    color: var(--fuji-primary);
+}
+
+.fuji-kpi-spark {
+    display: block;
+    width: 100%;
+    height: 36px;
+}
+
+.fuji-kpi-spark polyline {
+    fill: none;
+    stroke: var(--fuji-primary);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+}
+
+.fuji-kpi-foot {
+    font-size: var(--fuji-fs-sub);
+    color: var(--fuji-gray-600);
+}
+
+/* So sánh hôm qua / hôm nay (thay biểu đồ nhỏ khi không có chuỗi ngày) */
+.fuji-kpi-cmp {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.fuji-kpi-cmp-row {
+    display: grid;
+    grid-template-columns: 56px 1fr 28px;
+    align-items: center;
+    gap: 10px;
+    font-size: var(--fuji-fs-sub);
+    color: var(--fuji-gray-600);
+}
+
+.fuji-kpi-cmp-row b {
+    color: var(--fuji-gray-900);
+    text-align: right;
+}
+
+.fuji-kpi-cmp-bar {
+    height: 8px;
+    border-radius: var(--fuji-radius-pill);
+    background: var(--fuji-gray-100);
+    overflow: hidden;
+}
+
+.fuji-kpi-cmp-bar i {
+    display: block;
+    height: 100%;
+    border-radius: var(--fuji-radius-pill);
+    background: var(--fuji-gray-300);
+}
+
+.fuji-kpi-cmp-bar i.now {
+    background: var(--fuji-primary);
+}
+
+/* ════════════════════════════════════════════════
+   CARD VÒNG TRÒN LỚN (kiểu 2A) — partial Views/Shared/_RingCard.cshtml
+════════════════════════════════════════════════ */
+.fuji-ring-card {
+    font-family: var(--fuji-font);
+    background: var(--fuji-white);
+    border-radius: var(--fuji-radius);
+    box-shadow: var(--fuji-shadow);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+}
+
+.fuji-ring-title {
+    font-size: var(--fuji-fs-body);
+    font-weight: 500;
+    color: var(--fuji-gray-600);
+}
+
+.fuji-ring-svg {
+    width: 140px;
+    height: 140px;
+    flex-shrink: 0;
+}
+
+.fuji-ring-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 16px;
+    font-size: var(--fuji-fs-sub);
+    color: var(--fuji-gray-600);
+}
+
+.fuji-ring-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.fuji-ring-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}

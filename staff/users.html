@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Accounts – Fuji Staff</title>
+    <link rel="stylesheet" href="../assets/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="../assets/css/app/fuji-tokens.css" />
+    <link rel="stylesheet" href="../assets/css/app/fuji-staff.css" />
+    <link rel="icon" type="image/x-icon" href="../assets/img/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png" />
+    <link rel="expect" href="#fujiTopbarReady" blocking="render" />
+    <link rel="stylesheet" href="../assets/css/app/fuji-modal.css" />
+    <link rel="stylesheet" href="../assets/css/app/fuji-usermanagement.css" />
+    <script src="../assets/js/store.js"></script>
+    <script src="../assets/js/demo/fuji-demo.js"></script>
+    <script src="../assets/js/demo/fuji-admin.js"></script>
+</head>
+<body class="fuji-staff-body" data-controller="UserManagement" data-title="Accounts">
+<script src="../assets/js/demo/layout-shell.js"></script>
+    <script src="../assets/js/app/fuji-topbar.js"></script>
+    <i id="fujiTopbarReady" hidden></i>
+
+    <main class="fuji-main-content">
+        <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:9999">
+<script>document.write(window.FujiAdmin.renderFlash());</script>
+        </div>
+
+<script>document.write(window.FujiAdmin.usersPageHtml());</script>
+    </main>
+</div>
+
+<script src="../assets/lib/jquery/jquery.min.js"></script>
+<script src="../assets/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/app/fuji-staff.js"></script>
+<script>
+    (function () {
+        // ══════════════════════════════════════════
+        // Shared confirm modal (replaces the native confirm())
+        // ══════════════════════════════════════════
+        var confirmModalEl = document.getElementById('umConfirmModal');
+        var bsConfirmModal = confirmModalEl ? new bootstrap.Modal(confirmModalEl) : null;
+        var confirmMsgEl   = document.getElementById('umConfirmMsg');
+        var confirmYesBtn  = document.getElementById('umConfirmYes');
+        var pendingForm    = null;
+
+        document.querySelectorAll('.js-confirm-form').forEach(function (form) {
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                pendingForm = form;
+                confirmMsgEl.textContent = form.dataset.confirmMsg || 'Are you sure?';
+                bsConfirmModal.show();
+            });
+        });
+
+        confirmYesBtn.addEventListener('click', function () {
+            bsConfirmModal.hide();
+            if (pendingForm) {
+                window.FujiAdmin.submitForm(pendingForm);
+                pendingForm = null;
+            }
+        });
+
+        // ══════════════════════════════════════════
+        // Search + filter + sort (client-side)
+        // ══════════════════════════════════════════
+        var searchInput = document.getElementById('umSearchInput');
+        var rowList     = document.getElementById('umRowList');
+        var noResults   = document.getElementById('umNoResults');
+        var filterChips = document.querySelectorAll('.um-filter-chip');
+        var sortBtns    = document.querySelectorAll('.um-sort-btn');
+
+        var activeRoleFilter   = null;
+        var activeStatusFilter = null;
+
+        function applyFilters() {
+            if (!rowList) return;
+            var rows = rowList.querySelectorAll('.um-row');
+            var keyword = (searchInput.value || '').toLowerCase().trim();
+            var visibleCount = 0;
+
+            rows.forEach(function (row) {
+                var matchesSearch = !keyword || row.dataset.name.indexOf(keyword) !== -1;
+                var matchesRole   = !activeRoleFilter || row.dataset.role === activeRoleFilter;
+                var matchesStatus = !activeStatusFilter ||
+                    (activeStatusFilter === 'inactive' ? row.dataset.active === 'false' : true);
+
+                var show = matchesSearch && matchesRole && matchesStatus;
+                row.style.display = show ? '' : 'none';
+                if (show) visibleCount++;
+            });
+
+            if (noResults) noResults.style.display = visibleCount === 0 ? 'flex' : 'none';
+        }
+
+        if (searchInput) searchInput.addEventListener('input', applyFilters);
+
+        filterChips.forEach(function (chip) {
+            chip.addEventListener('click', function () {
+                var role   = chip.dataset.filterRole;
+                var status = chip.dataset.filterStatus;
+
+                if (role) {
+                    activeRoleFilter = activeRoleFilter === role ? null : role;
+                }
+                if (status) {
+                    activeStatusFilter = activeStatusFilter === status ? null : status;
+                }
+
+                filterChips.forEach(function (c) { c.classList.remove('active'); });
+                if (activeRoleFilter) {
+                    var roleChip = document.querySelector('.um-filter-chip[data-filter-role="' + activeRoleFilter + '"]');
+                    if (roleChip) roleChip.classList.add('active');
+                }
+                if (activeStatusFilter) {
+                    var statusChip = document.querySelector('.um-filter-chip[data-filter-status="' + activeStatusFilter + '"]');
+                    if (statusChip) statusChip.classList.add('active');
+                }
+
+                applyFilters();
+            });
+        });
+
+        var sortState = {}; // { name: 'asc'|'desc', created: 'asc'|'desc' }
+
+        sortBtns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var key = btn.dataset.sort;
+                var dir = sortState[key] === 'asc' ? 'desc' : 'asc';
+                sortState = {};
+                sortState[key] = dir;
+
+                sortBtns.forEach(function (b) { b.classList.remove('active'); });
+                btn.classList.add('active');
+
+                var rows = Array.prototype.slice.call(rowList.querySelectorAll('.um-row'));
+                rows.sort(function (a, b) {
+                    var va = key === 'created' ? parseInt(a.dataset.created, 10) : a.dataset.name;
+                    var vb = key === 'created' ? parseInt(b.dataset.created, 10) : b.dataset.name;
+                    if (va < vb) return dir === 'asc' ? -1 : 1;
+                    if (va > vb) return dir === 'asc' ? 1 : -1;
+                    return 0;
+                });
+                rows.forEach(function (row) { rowList.appendChild(row); });
+            });
+        });
+
+        // ══════════════════════════════════════════
+        // Edit account modal
+        // ══════════════════════════════════════════
+        var editModalEl = document.getElementById('editUserModal');
+        var editBody     = document.getElementById('editUserModalBody');
+        var bsEditModal  = editModalEl ? new bootstrap.Modal(editModalEl) : null;
+
+        function loadEditUser(id) {
+            editBody.innerHTML = '<div class="text-center py-5"><span class="spinner-border"></span></div>';
+            bsEditModal.show();
+            fetch('/usermanagement/edit/' + id, { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+                .then(function (r) { return r.text(); })
+                .then(function (html) {
+                    editBody.innerHTML = html;
+                    bindEditUserForm();
+                });
+        }
+
+        function bindEditUserForm() {
+            var form = editBody.querySelector('#editUserForm');
+            var btnCancel = editBody.querySelector('#btnCancelEditUser');
+            var btnClose  = editBody.querySelector('#btnCloseEditUserModal');
+            if (btnCancel) btnCancel.addEventListener('click', function () { bsEditModal.hide(); });
+            if (btnClose)  btnClose.addEventListener('click', function () { bsEditModal.hide(); });
+            if (!form) return;
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                var fd = new FormData(form);
+                fetch(form.action, {
+                    method: 'POST',
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                    body: fd
+                }).then(function (res) {
+                    var ct = res.headers.get('content-type') || '';
+                    if (ct.indexOf('application/json') !== -1) {
+                        return res.json().then(function (data) {
+                            if (data.success) {
+                                window.location.reload();
+                            } else {
+                                alert(data.error || 'Something went wrong.');
+                            }
+                        });
+                    }
+                    return res.text().then(function (html) {
+                        editBody.innerHTML = html;
+                        bindEditUserForm();
+                    });
+                });
+            });
+        }
+
+        document.addEventListener('click', function (e) {
+            var btn = e.target.closest('.js-open-edit-user');
+            if (!btn || !bsEditModal) return;
+            loadEditUser(btn.dataset.id);
+        });
+
+        // ══════════════════════════════════════════
+        // Create account modal
+        // ══════════════════════════════════════════
+        var createModalEl = document.getElementById('createUserModal');
+        var createBody     = document.getElementById('createUserModalBody');
+        var bsCreateModal  = createModalEl ? new bootstrap.Modal(createModalEl) : null;
+        var btnOpenCreate  = document.getElementById('btnOpenCreateUser');
+
+        function bindPasswordToggle() {
+            var btn   = createBody.querySelector('#toggleCreatePwd');
+            var input = createBody.querySelector('#createPasswordInput');
+            var icon  = createBody.querySelector('#createEyeIcon');
+            if (!btn || !input || !icon) return;
+            btn.addEventListener('click', function () {
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    icon.classList.replace('bi-eye', 'bi-eye-slash');
+                } else {
+                    input.type = 'password';
+                    icon.classList.replace('bi-eye-slash', 'bi-eye');
+                }
+            });
+        }
+
+        function loadCreateUser() {
+            createBody.innerHTML = '<div class="text-center py-5"><span class="spinner-border"></span></div>';
+            bsCreateModal.show();
+            fetch(btnOpenCreate.dataset.url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+                .then(function (r) { return r.text(); })
+                .then(function (html) {
+                    createBody.innerHTML = html;
+                    bindCreateUserForm();
+                });
+        }
+
+        function bindCreateUserForm() {
+            var form = createBody.querySelector('#createUserForm');
+            var btnCancel = createBody.querySelector('.js-create-user-cancel');
+            var btnClose  = createBody.querySelector('#btnCloseCreateUserModal');
+            if (btnCancel) btnCancel.addEventListener('click', function () { bsCreateModal.hide(); });
+            if (btnClose)  btnClose.addEventListener('click', function () { bsCreateModal.hide(); });
+            bindPasswordToggle();
+            if (!form) return;
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                var fd = new FormData(form);
+                fetch(form.action, {
+                    method: 'POST',
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                    body: fd
+                }).then(function (res) {
+                    var ct = res.headers.get('content-type') || '';
+                    if (ct.indexOf('application/json') !== -1) {
+                        return res.json().then(function (data) {
+                            if (data.success) {
+                                window.location.reload();
+                            } else {
+                                alert(data.error || 'Something went wrong.');
+                            }
+                        });
+                    }
+                    return res.text().then(function (html) {
+                        createBody.innerHTML = html;
+                        bindCreateUserForm();
+                    });
+                });
+            });
+        }
+
+        if (btnOpenCreate && bsCreateModal) {
+            btnOpenCreate.addEventListener('click', loadCreateUser);
+        }
+    }());
+</script>
+</body>
+</html>

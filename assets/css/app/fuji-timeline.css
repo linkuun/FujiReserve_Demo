@@ -1,0 +1,490 @@
+/* ════════════════════════════════════════════════
+   FUJI RESTAURANT – Timeline View Stylesheet (redesign)
+   Pastel + Inter, đồng bộ Dashboard/Booking list
+════════════════════════════════════════════════ */
+
+/* ── Toolbar ─────────────────────────────────────── */
+.tl-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-bottom: 1.2rem;
+}
+
+.tl-legend-row {
+    display: flex;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.tl-legend-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: var(--fuji-fs-meta);
+    font-weight: 600;
+    padding: 0.4rem 0.8rem;
+    border-radius: 999px;
+}
+
+.tl-legend-chip .dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+}
+
+.tl-legend-chip.tone-mint {
+    background: var(--fuji-success-light);
+    color: #166534;
+}
+
+.tl-legend-chip.tone-mint .dot {
+    background: var(--fuji-success);
+}
+
+.tl-legend-chip.tone-sky {
+    background: var(--fuji-info-light);
+    color: #1d4ed8;
+}
+
+.tl-legend-chip.tone-sky .dot {
+    background: var(--fuji-info);
+}
+
+.tl-legend-chip.tone-gold {
+    background: var(--fuji-warning-light);
+    color: #92400e;
+}
+
+.tl-legend-chip.tone-gold .dot {
+    background: var(--fuji-warning);
+}
+
+.tl-legend-note {
+    font-size: var(--fuji-fs-meta);
+    color: var(--fuji-gray-400);
+}
+
+/* ── Date nav ────────────────────────────────────── */
+.tl-date-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    background: var(--fuji-white);
+    border-radius: 999px;
+    padding: 0.3rem;
+    box-shadow: var(--fuji-shadow);
+}
+
+.tl-date-btn {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    border: none;
+    background: var(--fuji-gray-100);
+    color: var(--fuji-gray-700);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--fuji-fs-sub);
+    text-decoration: none;
+}
+
+.tl-date-btn:hover {
+    background: var(--fuji-coral-light);
+    color: var(--fuji-coral);
+}
+
+.tl-date-form {
+    width: 8.6rem;
+}
+
+.tl-date-form input {
+    border: none;
+    background: transparent;
+    font-size: var(--fuji-fs-sub);
+    font-weight: 600;
+    font-family: inherit;
+    text-align: center;
+    outline: none;
+    width: 100%;
+}
+
+.tl-btn-pill {
+    height: 2.5rem;
+    padding: 0 1.1rem;
+    border: none;
+    border-radius: 999px;
+    font-size: var(--fuji-fs-sub);
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.tl-btn-pill.tone-outline {
+    background: var(--fuji-white);
+    color: var(--fuji-gray-700);
+    box-shadow: var(--fuji-shadow);
+}
+
+.tl-btn-pill.tone-outline:hover {
+    color: var(--fuji-coral);
+}
+
+.tl-btn-pill.tone-coral {
+    background: var(--fuji-coral);
+    color: var(--fuji-white);
+    box-shadow: var(--fuji-shadow-primary);
+}
+
+.tl-btn-pill.tone-coral:hover {
+    background: var(--fuji-coral-dark);
+    color: var(--fuji-white);
+}
+
+/* ── Timeline wrapper ────────────────────────────── */
+.tl-wrapper {
+    background: var(--fuji-white);
+    border-radius: 14px;
+    box-shadow: var(--fuji-shadow);
+    overflow: hidden;
+    padding: 0;
+}
+
+.tl-scroll-outer {
+    overflow-x: auto;
+    overflow-y: hidden;
+    position: relative;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+}
+
+.tl-scroll-outer::-webkit-scrollbar {
+    height: 0.5rem;
+}
+
+.tl-scroll-outer::-webkit-scrollbar-thumb {
+    background: #e5e8ec;
+    border-radius: 0.4rem;
+}
+
+.tl-scroll-inner {
+    position: relative;
+    min-width: 1400px;
+    padding-bottom: 0.5rem;
+}
+
+/* ── Time ruler ──────────────────────────────────── */
+.tl-ruler {
+    position: relative;
+    height: 2.2rem;
+    border-bottom: 1px solid #f0f1f3;
+    background: #FAFBFC;
+    z-index: 5;
+    margin-left: 5.8rem;
+}
+
+.tl-ruler-mark {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    transform: translateX(-50%);
+}
+
+.tl-ruler-mark--first {
+    transform: translateX(0);
+}
+
+.tl-ruler-mark--last {
+    transform: translateX(-100%);
+}
+
+.tl-ruler-mark span {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--fuji-gray-400);
+    white-space: nowrap;
+}
+
+.tl-ruler-tick {
+    position: absolute;
+    top: 1.9rem;
+    height: 0.7rem;
+    width: 1px;
+    background: #e5e8ec;
+}
+
+.tl-ruler-tick--major {
+    top: 1.5rem;
+    height: 1.1rem;
+    width: 1px;
+    background: #d3d7dd;
+}
+
+/* ── Floor label row ─────────────────────────────── */
+.tl-floor-row {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #f0f1f3;
+    background: #FAFBFC;
+    min-height: 2rem;
+}
+
+.tl-floor-row-label {
+    position: sticky;
+    left: 0;
+    z-index: 3;
+    width: 5.8rem;
+    flex-shrink: 0;
+    background: #FAFBFC;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tl-floor-badge {
+    width: 1.4rem;
+    height: 1.4rem;
+    border-radius: 6px;
+    background: var(--fuji-coral-light);
+    color: var(--fuji-coral);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--fuji-fs-meta);
+    flex-shrink: 0;
+}
+
+.tl-floor-row-track {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding-left: 0.8rem;
+    font-size: var(--fuji-fs-meta);
+    font-weight: 700;
+    color: var(--fuji-gray-700);
+}
+
+/* ── Table row ───────────────────────────────────── */
+.tl-row {
+    display: flex;
+    align-items: stretch;
+    border-bottom: 1px solid #d8dce1;
+    min-height: 3.2rem;
+}
+
+.tl-row:hover {
+    background: #fafbfc;
+}
+
+.tl-row-label {
+    position: sticky;
+    left: 0;
+    z-index: 3;
+    width: 5.8rem;
+    flex-shrink: 0;
+    background: var(--fuji-white);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.1rem;
+    padding: 0.3rem 0.4rem;
+}
+
+.tl-row-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--fuji-navy);
+    white-space: nowrap;
+}
+
+.tl-row-capacity {
+    font-size: 12px;
+    color: var(--fuji-gray-400);
+    display: flex;
+    align-items: center;
+    gap: 0.2rem;
+}
+
+.tl-row-track {
+    position: relative;
+    flex: 1;
+    min-height: 3.2rem;
+    background: transparent;
+    cursor: pointer;
+}
+
+.tl-row-track:hover {
+    background-color: rgba(59, 158, 255, .04);
+}
+
+.tl-row[data-occupied="true"] .tl-row-track:hover {
+    background-color: rgba(var(--fuji-primary-rgb), .05);
+    cursor: not-allowed;
+}
+
+/* ── Booking block (to hơn 1 chút theo yêu cầu) ──── */
+.tl-block {
+    position: absolute;
+    top: 0.4rem;
+    bottom: 0.4rem;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0 0.55rem;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: box-shadow .15s, transform .15s;
+    z-index: 2;
+}
+
+.tl-block:hover {
+    box-shadow: var(--fuji-shadow-lg);
+    transform: translateY(-1px);
+    z-index: 4;
+}
+
+.tl-block-icon {
+    font-size: 12px;
+    flex-shrink: 0;
+    opacity: .85;
+}
+
+.tl-block-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.block-confirmed {
+    background: var(--fuji-info-light);
+    color: #1d4ed8;
+    border: 1.5px solid #93c5fd;
+}
+
+.block-seated {
+    background: var(--fuji-warning-light);
+    color: #92400e;
+    border: 1.5px solid #fcd34d;
+}
+
+.block-checkedout {
+    background: var(--fuji-success-light);
+    color: #166534;
+    border: 1.5px solid #6ee7b7;
+}
+
+/* ── Now line (vạch đỏ hiện tại) ─────────────────── */
+.tl-now-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--fuji-coral);
+    z-index: 8;
+    pointer-events: none;
+    /* left được set bởi JS liên tục */
+}
+
+.tl-now-line::before {
+    content: '';
+    position: absolute;
+    top: 2.7rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--fuji-coral);
+    border-radius: 50%;
+}
+
+.tl-now-badge {
+    position: absolute;
+    top: 0.25rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--fuji-coral);
+    color: var(--fuji-white);
+    font-size: var(--fuji-fs-meta);
+    font-weight: 700;
+    padding: 0.2rem 0.55rem;
+    border-radius: 0.5rem;
+    white-space: nowrap;
+    box-shadow: var(--fuji-shadow-primary);
+}
+
+/* ── Tooltip ─────────────────────────────────────── */
+.tl-tooltip {
+    position: fixed;
+    background: var(--fuji-navy);
+    color: var(--fuji-white);
+    border-radius: 10px;
+    padding: 0.8rem 1.1rem;
+    font-size: var(--fuji-fs-meta);
+    line-height: 1.6;
+    pointer-events: none;
+    z-index: 9999;
+    min-width: 180px;
+    max-width: 260px;
+    box-shadow: var(--fuji-shadow-lg);
+    opacity: 0;
+    transition: opacity .15s;
+}
+
+.tl-tooltip.show {
+    opacity: 1;
+}
+
+.tl-tooltip-title {
+    font-size: var(--fuji-fs-sub);
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+    border-bottom: 1px solid rgba(255, 255, 255, .15);
+    padding-bottom: 0.3rem;
+}
+
+.tl-tooltip-row {
+    display: flex;
+    gap: 0.4rem;
+    align-items: center;
+}
+
+.tl-tooltip-row i {
+    opacity: .6;
+    width: 1rem;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+/* ── Responsive ──────────────────────────────────── */
+@media (max-width: 768px) {
+    .tl-row-label {
+        width: 6rem;
+    }
+
+    .tl-ruler {
+        margin-left: 6rem;
+    }
+
+    .tl-floor-row-label {
+        width: 6rem;
+    }
+}
+
+body[data-controller="Timeline"]{--fuji-fs-meta:13px;--fuji-fs-sub:14px}
+
+/* Table map: giảm độ đậm */
+body :is(.tl-block){font-weight:600}
+body :is(.tl-row-name,.tl-floor-row-track,.tl-btn-pill,.tl-now-badge){font-weight:600}
+body :is(.tl-legend-chip,.tl-ruler-mark span,.tl-date-form input){font-weight:500}

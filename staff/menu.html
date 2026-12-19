@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Menu management – Fuji Staff</title>
+    <link rel="stylesheet" href="../assets/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="../assets/css/app/fuji-tokens.css" />
+    <link rel="stylesheet" href="../assets/css/app/fuji-staff.css" />
+    <link rel="icon" type="image/x-icon" href="../assets/img/favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png" />
+    <link rel="expect" href="#fujiTopbarReady" blocking="render" />
+    <link rel="stylesheet" href="../assets/css/app/fuji-modal.css" />
+    <link rel="stylesheet" href="../assets/css/app/fuji-menu-mgmt.css" />
+    <script src="../assets/js/store.js"></script>
+    <script src="../assets/js/demo/fuji-demo.js"></script>
+    <script src="../assets/js/demo/fuji-admin.js"></script>
+    <script src="../assets/js/demo/fuji-menu.js"></script>
+</head>
+<body class="fuji-staff-body" data-controller="MenuManagement" data-title="Menu management">
+<script src="../assets/js/demo/layout-shell.js"></script>
+    <script src="../assets/js/app/fuji-topbar.js"></script>
+    <i id="fujiTopbarReady" hidden></i>
+
+    <main class="fuji-main-content">
+        <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:9999">
+<script>document.write(window.FujiAdmin.renderFlash());</script>
+        </div>
+
+<script>document.write(window.FujiMenu.pageHtml(parseInt(new URLSearchParams(location.search).get('categoryId'), 10) || null));</script>
+    </main>
+</div>
+
+<script src="../assets/lib/jquery/jquery.min.js"></script>
+<script src="../assets/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../assets/js/app/fuji-staff.js"></script>
+<script>
+        (function () {
+            var antiForgeryToken = document.querySelector('input[name="__RequestVerificationToken"]');
+
+            // ══════════════════════════════════════════
+            // Add / edit category modal
+            // ══════════════════════════════════════════
+            var catModalEl = document.getElementById('categoryFormModal');
+            var catBody    = document.getElementById('categoryFormModalBody');
+            var bsCatModal = catModalEl ? new bootstrap.Modal(catModalEl) : null;
+
+            function loadCategoryForm(url) {
+                catBody.innerHTML = '<div class="text-center py-5"><span class="spinner-border"></span></div>';
+                bsCatModal.show();
+                fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+                    .then(function (r) { return r.text(); })
+                    .then(function (html) { catBody.innerHTML = html; bindCategoryForm(); });
+            }
+
+            function bindCategoryForm() {
+                var form      = catBody.querySelector('#categoryForm');
+                var btnCancel = catBody.querySelector('#btnCancelCategoryForm');
+                var btnClose  = catBody.querySelector('#btnCloseCategoryModal');
+                if (btnCancel) btnCancel.addEventListener('click', function () { bsCatModal.hide(); });
+                if (btnClose)  btnClose.addEventListener('click', function () { bsCatModal.hide(); });
+                if (!form) return;
+
+                form.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    fetch(form.action, {
+                        method: 'POST',
+                        headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                        body: new FormData(form)
+                    }).then(function (res) {
+                        var ct = res.headers.get('content-type') || '';
+                        if (ct.indexOf('application/json') !== -1) {
+                            return res.json().then(function (data) {
+                                if (data.success) window.location.reload();
+                                else alert(data.error || 'Something went wrong.');
+                            });
+                        }
+                        return res.text().then(function (html) { catBody.innerHTML = html; bindCategoryForm(); });
+                    });
+                });
+            }
+
+            var btnOpenCreateCategory = document.getElementById('btnOpenCreateCategory');
+            if (btnOpenCreateCategory) {
+                btnOpenCreateCategory.addEventListener('click', function () {
+                    loadCategoryForm(btnOpenCreateCategory.dataset.url);
+                });
+            }
+            document.addEventListener('click', function (e) {
+                var btn = e.target.closest('.js-open-edit-category');
+                if (!btn) return;
+                loadCategoryForm('/menumanagement/editcategory/' + btn.dataset.id);
+            });
+
+            // ══════════════════════════════════════════
+            // Add / edit dish modal
+            // ══════════════════════════════════════════
+            var itemModalEl = document.getElementById('itemFormModal');
+            var itemBody    = document.getElementById('itemFormModalBody');
+            var bsItemModal = itemModalEl ? new bootstrap.Modal(itemModalEl) : null;
+
+            function loadItemForm(url) {
+                itemBody.innerHTML = '<div class="text-center py-5"><span class="spinner-border"></span></div>';
+                bsItemModal.show();
+                fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+                    .then(function (r) { return r.text(); })
+                    .then(function (html) { itemBody.innerHTML = html; bindItemForm(); });
+            }
+
+            function initGzSelects(scope) {
+                scope.querySelectorAll('[data-select]').forEach(function (wrap) {
+                    var btn    = wrap.querySelector('.gz-select-btn');
+                    var valEl  = wrap.querySelector('.gz-select-value');
+                    var hidden = wrap.querySelector('input[type="hidden"]');
+                    var list   = wrap.querySelector('.gz-select-list');
+                    if (!btn || !hidden || !list) return;
+
+                    btn.addEventListener('click', function (e) {
+                        e.stopPropagation();
+                        document.querySelectorAll('.gz-select-wrap.is-open').forEach(function (w) {
+                            if (w !== wrap) w.classList.remove('is-open');
+                        });
+                        wrap.classList.toggle('is-open');
+                    });
+
+                    list.querySelectorAll('.gz-select-option').forEach(function (opt) {
+                        opt.addEventListener('click', function () {
+                            hidden.value = opt.dataset.value;
+                            valEl.textContent = opt.textContent;
+                            list.querySelectorAll('.gz-select-option').forEach(function (o) {
+                                o.classList.remove('is-selected');
+                            });
+                            opt.classList.add('is-selected');
+                            wrap.classList.remove('is-open');
+                        });
+                    });
+                });
+
+                document.addEventListener('click', function () {
+                    document.querySelectorAll('.gz-select-wrap.is-open').forEach(function (w) {
+                        w.classList.remove('is-open');
+                    });
+                });
+            }
+
+            function bindItemForm() {
+                var form      = itemBody.querySelector('#itemForm');
+                var btnCancel = itemBody.querySelector('#btnCancelItemForm');
+                var btnClose  = itemBody.querySelector('#btnCloseItemModal');
+                if (btnCancel) btnCancel.addEventListener('click', function () { bsItemModal.hide(); });
+                if (btnClose)  btnClose.addEventListener('click', function () { bsItemModal.hide(); });
+
+                initGzSelects(itemBody);
+
+                // Preview the photo when a file is chosen
+                var fileInput   = itemBody.querySelector('#imageFileInput');
+                var imgPreview  = itemBody.querySelector('#imgPreview');
+                var placeholder = itemBody.querySelector('#imgPlaceholderIcon');
+                var placeholderText = itemBody.querySelector('#imgPlaceholderText');
+                if (fileInput && imgPreview) {
+                    fileInput.addEventListener('change', function () {
+                        var file = this.files[0];
+                        if (!file) return;
+                        var allowed = ['image/jpeg', 'image/png', 'image/webp'];
+                        if (!allowed.includes(file.type)) {
+                            alert('Only JPG, PNG or WebP images are accepted.');
+                            this.value = '';
+                            return;
+                        }
+                        if (file.size > 5 * 1024 * 1024) {
+                            alert('Maximum image size is 5MB.');
+                            this.value = '';
+                            return;
+                        }
+                        var reader = new FileReader();
+                        reader.onload = function (e) {
+                            imgPreview.src = e.target.result;
+                            imgPreview.style.display = 'block';
+                            if (placeholder) placeholder.style.display = 'none';
+                            if (placeholderText) placeholderText.textContent = file.name;
+                        };
+                        reader.readAsDataURL(file);
+                    });
+                }
+
+                if (!form) return;
+                form.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    fetch(form.action, {
+                        method: 'POST',
+                        headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                        body: new FormData(form)
+                    }).then(function (res) {
+                        var ct = res.headers.get('content-type') || '';
+                        if (ct.indexOf('application/json') !== -1) {
+                            return res.json().then(function (data) {
+                                if (data.success) window.location.reload();
+                                else alert(data.error || 'Something went wrong.');
+                            });
+                        }
+                        return res.text().then(function (html) { itemBody.innerHTML = html; bindItemForm(); });
+                    });
+                });
+            }
+
+            ['btnOpenCreateItem', 'btnOpenCreateItem2', 'btnOpenCreateItem3'].forEach(function (id) {
+                var btn = document.getElementById(id);
+                if (btn) btn.addEventListener('click', function () { loadItemForm(btn.dataset.url); });
+            });
+            document.addEventListener('click', function (e) {
+                var btn = e.target.closest('.js-open-edit-item');
+                if (!btn) return;
+                loadItemForm('/menumanagement/edititem/' + btn.dataset.id);
+            });
+
+            // ══════════════════════════════════════════
+            // Shared confirm modal (replaces the native confirm())
+            // ══════════════════════════════════════════
+            var confirmModalEl = document.getElementById('mmConfirmModal');
+            var bsConfirmModal = confirmModalEl ? new bootstrap.Modal(confirmModalEl) : null;
+            var confirmMsgEl   = document.getElementById('mmConfirmMsg');
+            var confirmYesBtn  = document.getElementById('mmConfirmYes');
+            var pendingForm    = null;
+
+            document.querySelectorAll('.js-confirm-form').forEach(function (form) {
+                form.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    pendingForm = form;
+                    confirmMsgEl.textContent = form.dataset.confirmMsg || 'Are you sure?';
+                    bsConfirmModal.show();
+                });
+            });
+            if (confirmYesBtn) {
+                confirmYesBtn.addEventListener('click', function () {
+                    bsConfirmModal.hide();
+                    if (pendingForm) { window.FujiMenu.submitForm(pendingForm); pendingForm = null; }
+                });
+            }
+
+            // ══════════════════════════════════════════
+            // Drag & drop to re-order categories
+            // ══════════════════════════════════════════
+            var categoryList = document.getElementById('categoryList');
+            if (categoryList) {
+                var draggingCat = null;
+
+                categoryList.addEventListener('dragstart', function (e) {
+                    var item = e.target.closest('.mm-category-item');
+                    if (!item) return;
+                    draggingCat = item;
+                    item.classList.add('is-dragging');
+                });
+                categoryList.addEventListener('dragend', function () {
+                    if (draggingCat) draggingCat.classList.remove('is-dragging');
+                    categoryList.querySelectorAll('.drag-over').forEach(function (c) { c.classList.remove('drag-over'); });
+                    draggingCat = null;
+                });
+                categoryList.addEventListener('dragover', function (e) {
+                    e.preventDefault();
+                    var over = e.target.closest('.mm-category-item');
+                    if (!over || over === draggingCat) return;
+                    categoryList.querySelectorAll('.drag-over').forEach(function (c) { c.classList.remove('drag-over'); });
+                    over.classList.add('drag-over');
+                    var rect   = over.getBoundingClientRect();
+                    var before = (e.clientY - rect.top) < rect.height / 2;
+                    categoryList.insertBefore(draggingCat, before ? over : over.nextSibling);
+                });
+                categoryList.addEventListener('drop', function (e) {
+                    e.preventDefault();
+                    categoryList.querySelectorAll('.drag-over').forEach(function (c) { c.classList.remove('drag-over'); });
+
+                    var ids = Array.prototype.map.call(
+                        categoryList.querySelectorAll('.mm-category-item'),
+                        function (c) { return c.dataset.id; }
+                    );
+                    var fd = new FormData();
+                    ids.forEach(function (id) { fd.append('categoryIds', id); });
+                    if (antiForgeryToken) fd.append('__RequestVerificationToken', antiForgeryToken.value);
+                    fetch('/menumanagement/reordercategories', {
+                        method: 'POST',
+                        headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                        body: fd
+                    });
+                });
+            }
+
+            // ══════════════════════════════════════════
+            // Drag & drop to re-order dishes (inside one category)
+            // ══════════════════════════════════════════
+            var itemGrid = document.getElementById('itemGrid');
+            if (itemGrid) {
+                var draggingItem = null;
+
+                itemGrid.addEventListener('dragstart', function (e) {
+                    var row = e.target.closest('.mm-item-row');
+                    if (!row) return;
+                    draggingItem = row;
+                    row.classList.add('is-dragging');
+                });
+                itemGrid.addEventListener('dragend', function () {
+                    if (draggingItem) draggingItem.classList.remove('is-dragging');
+                    itemGrid.querySelectorAll('.drag-over').forEach(function (c) { c.classList.remove('drag-over'); });
+                    draggingItem = null;
+                });
+                itemGrid.addEventListener('dragover', function (e) {
+                    e.preventDefault();
+                    var over = e.target.closest('.mm-item-row');
+                    if (!over || over === draggingItem) return;
+                    itemGrid.querySelectorAll('.drag-over').forEach(function (c) { c.classList.remove('drag-over'); });
+                    over.classList.add('drag-over');
+                    var rect   = over.getBoundingClientRect();
+                    var before = (e.clientY - rect.top) < rect.height / 2;
+                    itemGrid.insertBefore(draggingItem, before ? over : over.nextSibling);
+                });
+                itemGrid.addEventListener('drop', function (e) {
+                    e.preventDefault();
+                    itemGrid.querySelectorAll('.drag-over').forEach(function (c) { c.classList.remove('drag-over'); });
+
+                    var ids = Array.prototype.map.call(
+                        itemGrid.querySelectorAll('.mm-item-row'),
+                        function (r) { return r.dataset.id; }
+                    );
+                    var fd = new FormData();
+                    fd.append('categoryId', itemGrid.dataset.category);
+                    ids.forEach(function (id) { fd.append('itemIds', id); });
+                    if (antiForgeryToken) fd.append('__RequestVerificationToken', antiForgeryToken.value);
+                    fetch('/menumanagement/reorderitems', {
+                        method: 'POST',
+                        headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                        body: fd
+                    });
+                });
+            }
+        }());
+    </script>
+</body>
+</html>

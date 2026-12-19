@@ -1,0 +1,111 @@
+/* ════════════════════════════════════════════════════════════
+   FUJI RESTAURANT — Design Tokens (khu vực NỘI BỘ)
+   Dùng cho: Auth (đăng nhập), Manager, Staff.
+   KHÔNG áp dụng cho trang khách hàng công khai.
+   File này PHẢI load TRƯỚC mọi file fuji-*.css khác trong layout
+   nội bộ (_LayoutStaff.cshtml, _AuthLayout.cshtml).
+
+   ┌─ CÁCH CHỈNH NHANH ────────────────────────────────────────┐
+   │ • Đổi MÀU CHỦ ĐẠO : sửa 4 dòng --fuji-primary* bên dưới   │
+   │   (màu, màu đậm, bộ số RGB, màu nền nhạt). Không cần sửa  │
+   │   file nào khác — mọi nút, viền focus, sidebar, biểu đồ   │
+   │   đều đọc từ đây.                                          │
+   │ • Đổi FONT         : sửa --fuji-font (và link font trong   │
+   │   _LayoutStaff.cshtml nếu đổi sang font khác Inter).       │
+   │ • Đổi CỠ CHỮ       : sửa thang --fuji-fs-* (đơn vị px).    │
+   │ • html font-size đang là 12px nên KHÔNG dùng rem cho chữ.  │
+   └────────────────────────────────────────────────────────────┘
+   ════════════════════════════════════════════════════════════ */
+
+:root {
+    /* ── MÀU CHỦ ĐẠO (đỏ Fuji — khớp nút "Đặt bàn" trang khách) ── */
+    --fuji-primary: #c0392b;
+    --fuji-primary-dark: #96281b;
+    --fuji-primary-rgb: 192, 57, 43;
+    /* = --fuji-primary, dùng cho rgba(var(--fuji-primary-rgb), .12) */
+    --fuji-primary-light: #fdecea;
+    /* nền nhạt (chip, hàng được chọn) */
+    --fuji-primary-soft: #ec7a6c;
+    /* đỏ sáng, dùng cho chữ/icon trên nền TỐI (sidebar) */
+    --fuji-primary-gradient: linear-gradient(135deg, var(--fuji-primary), var(--fuji-primary-dark));
+
+    /* Tên cũ (coral) giữ lại làm bí danh để code cũ chạy tiếp.
+       Code mới hãy dùng --fuji-primary*. */
+    --fuji-navy: #1a1a2e;
+    --fuji-coral: var(--fuji-primary);
+    --fuji-coral-dark: var(--fuji-primary-dark);
+    --fuji-coral-light: var(--fuji-primary-light);
+
+    /* Semantic status */
+    --fuji-success: #22C55E;
+    --fuji-success-dark: #16a34a;
+    --fuji-success-light: #DCFBE7;
+
+    --fuji-info: #3B9EFF;
+    --fuji-info-dark: #2b7fd6;
+    --fuji-info-light: #E4F1FF;
+
+    --fuji-warning: #F5A623;
+    --fuji-warning-dark: #d97706;
+    --fuji-warning-light: #FFF1D6;
+
+    --fuji-danger: #dc2626;
+    --fuji-danger-dark: #b91c1c;
+    --fuji-danger-light: #fef2f2;
+
+    /* Neutrals (đậm → nhạt) */
+    --fuji-gray-900: #1e293b;
+    --fuji-gray-700: #495057;
+    --fuji-gray-600: #64748b;
+    --fuji-gray-500: #6c757d;
+    --fuji-gray-400: #9aa0a6;
+    --fuji-gray-300: #adb5bd;
+    --fuji-gray-200: #e2e8f0;
+    --fuji-gray-150: #e9ebef;
+    /* nền xám khi hover */
+    --fuji-gray-100: #f3f4f6;
+    /* nền xám nhạt DUY NHẤT: ô nhập, chip, hàng hover */
+    --fuji-white: #ffffff;
+
+    /* ── FONT ─────────────────────────────────────────────── */
+    --fuji-font: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+    /* ── Layout dùng chung ─────────────────────────────────── */
+    --fuji-radius: 12px;
+    /* card */
+    --fuji-radius-ctrl: 10px;
+    /* thành phần nhỏ */
+    --fuji-radius-pill: 999px;
+    /* ô nhập, nút, chip */
+    --fuji-ctrl-h: 46px;
+    /* chiều cao ô nhập / nút trong form */
+    --fuji-shadow-sm: 0 1px 4px rgba(15, 23, 42, .08);
+    /* chip, nút nổi nhẹ */
+    --fuji-shadow: 0 1px 4px rgba(0, 0, 0, .06), 0 4px 16px rgba(0, 0, 0, .04);
+    /* card */
+    --fuji-shadow-lg: 0 8px 28px rgba(15, 23, 42, .14);
+    /* popup, tooltip, dropdown */
+    --fuji-shadow-primary: 0 4px 12px rgba(var(--fuji-primary-rgb), .28);
+    /* nút chính */
+    --fuji-focus-ring: 0 0 0 3px rgba(var(--fuji-primary-rgb), .12);
+    /* viền focus của ô nhập */
+
+    /* ── THANG CHỮ (px, lấy sidebar làm chuẩn: link menu = 14px) ──
+       Chỉ dùng các cỡ này; không viết số px lẻ tuỳ hứng nữa.     */
+    --fuji-fs-caps: 10px;
+    /* nhãn nhóm viết hoa (như "VẬN HÀNH" ở sidebar)     */
+    --fuji-fs-meta: 11px;
+    /* badge, chip, tiêu đề cột bảng, ghi chú nhỏ         */
+    --fuji-fs-sub: 12px;
+    /* mô tả phụ, hint, dòng thứ hai, chú giải            */
+    --fuji-fs-compact: 13px;
+    /* chỉ cho user/giờ ở sidebar & topbar                */
+    --fuji-fs-body: 14px;
+    /* chữ nội dung, ô bảng, tên mục, nút (= sidebar)     */
+    --fuji-fs-title: 15px;
+    /* tiêu đề card/trang, ô nhập form, tiêu đề popup     */
+    --fuji-fs-body-lg: 15px;
+    /* tên cũ, = title                                    */
+    --fuji-fs-hero: 22px;
+    /* số liệu lớn (KPI)                                  */
+}

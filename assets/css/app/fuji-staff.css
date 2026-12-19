@@ -1,0 +1,1113 @@
+/* ════════════════════════════════════════════════════
+   FUJI RESTAURANT – Staff Portal Stylesheet
+   Sidebar · Topbar · Dashboard · Cards · Tables
+════════════════════════════════════════════════════ */
+
+/* ── Variables ──────────────────────────────────── */
+:root {
+    --staff-sidebar-w: 210px;
+    --staff-topbar-h: 64px;
+    --staff-primary: var(--fuji-primary);
+    --staff-primary-dark: var(--fuji-primary-dark);
+    --staff-sidebar-bg: #0f1923;
+    --staff-sidebar-hover: rgba(255, 255, 255, .06);
+    --staff-sidebar-active: rgba(var(--fuji-primary-rgb), .18);
+    --staff-sidebar-border: rgba(255, 255, 255, .07);
+    --staff-text: #1e293b;
+    --staff-text-muted: #64748b;
+    --staff-bg: #f1f5f9;
+    --staff-card-bg: #ffffff;
+    --staff-border: #e2e8f0;
+    --staff-radius: 12px;
+    --staff-shadow: 0 1px 4px rgba(0, 0, 0, .06), 0 4px 16px rgba(0, 0, 0, .04);
+    --staff-shadow-md: 0 4px 24px rgba(0, 0, 0, .10);
+    --transition: .2s ease;
+}
+
+/* ── Reset & Base ───────────────────────────────── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 12px;
+}
+
+body.fuji-staff-body {
+    margin: 0;
+    background: var(--staff-bg);
+    color: var(--staff-text);
+    font-family: var(--fuji-font);
+    font-size: var(--fuji-fs-body);
+    line-height: 1.6;
+}
+
+/* ════════════════════════════════════════
+   SIDEBAR
+════════════════════════════════════════ */
+.fuji-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--staff-sidebar-w);
+    background: var(--staff-sidebar-bg);
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+    transition: transform var(--transition);
+    overflow: hidden;
+}
+
+/* Brand */
+.fuji-sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 20px 16px;
+    border-bottom: 1px solid var(--staff-sidebar-border);
+    flex-shrink: 0;
+}
+
+.fuji-sidebar-logo {
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.fuji-sidebar-logo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.fuji-sidebar-brand-text {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.fuji-sidebar-brand-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.2;
+}
+
+.fuji-sidebar-brand-role {
+    font-size: 11px;
+    color: rgba(255, 255, 255, .45);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+}
+
+.fuji-sidebar-toggle {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, .5);
+    padding: 4px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+/* Nav */
+.fuji-sidebar-nav {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 12px 0;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, .1) transparent;
+}
+
+.fuji-sidebar-nav::-webkit-scrollbar {
+    width: 4px;
+}
+
+.fuji-sidebar-nav::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, .1);
+    border-radius: 2px;
+}
+
+.fuji-sidebar-section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, .3);
+    padding: 16px 10px 6px;
+}
+
+.fuji-sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    color: rgba(255, 255, 255, .65);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background var(--transition), color var(--transition);
+    margin-bottom: 2px;
+}
+
+.fuji-sidebar-link i {
+    font-size: 16px;
+    flex-shrink: 0;
+    width: 20px;
+    text-align: center;
+}
+
+.fuji-sidebar-link:hover {
+    background: var(--staff-sidebar-hover);
+    color: #fff;
+}
+
+.fuji-sidebar-link.active {
+    background: var(--staff-sidebar-active);
+    color: var(--fuji-primary-soft);
+    font-weight: 600;
+}
+
+/* Footer */
+.fuji-sidebar-footer {
+    padding: 14px 16px;
+    border-top: 1px solid var(--staff-sidebar-border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.fuji-sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+}
+
+.fuji-sidebar-avatar {
+    width: 34px;
+    height: 34px;
+    background: linear-gradient(135deg, var(--staff-primary), var(--staff-primary-dark));
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+    text-transform: uppercase;
+}
+
+.fuji-sidebar-user-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.fuji-sidebar-user-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.fuji-sidebar-user-role {
+    font-size: 11px;
+    color: rgba(255, 255, 255, .4);
+}
+
+.fuji-sidebar-logout {
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, .4);
+    font-size: 16px;
+    padding: 6px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: color var(--transition), background var(--transition);
+    flex-shrink: 0;
+}
+
+.fuji-sidebar-logout:hover {
+    color: var(--fuji-primary-soft);
+    background: rgba(var(--fuji-primary-rgb), .1);
+}
+
+/* Backdrop */
+.fuji-sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .5);
+    z-index: 999;
+    display: none;
+}
+
+.fuji-sidebar-backdrop.show {
+    display: block;
+}
+
+/* ════════════════════════════════════════
+   MAIN WRAPPER + TOPBAR
+════════════════════════════════════════ */
+.fuji-main-wrapper {
+    margin-left: var(--staff-sidebar-w);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: margin-left var(--transition);
+}
+
+.fuji-topbar {
+    height: var(--staff-topbar-h);
+    background: #fff;
+    display: grid;
+    align-items: center;
+    gap: 16px;
+    padding: 0 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    grid-template-columns: 220px 340px minmax(0, 1fr);
+    column-gap: 24px;
+}
+
+.fuji-topbar-toggle {
+    background: none;
+    border: none;
+    font-size: 22px;
+    color: var(--staff-text-muted);
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 6px;
+    display: none;
+}
+
+.fuji-topbar-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--staff-text);
+    flex: 0 0 auto;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.fuji-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.fuji-topbar-time {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    background: none;
+    padding: 0;
+    border-radius: 0;
+}
+
+.fuji-topbar-time-main {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--staff-primary);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+}
+
+.fuji-topbar-time-date {
+    font-size: var(--fuji-fs-sub);
+    color: var(--fuji-gray-700);
+    font-weight: 500;
+}
+
+.fuji-topbar-btn {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--fuji-radius-ctrl);
+    color: var(--staff-text-muted);
+    text-decoration: none;
+    transition: background var(--transition), color var(--transition);
+    border: 1px solid var(--staff-border);
+}
+
+/* ── Thanh trên cùng: icon đồng hồ, giây mờ ── */
+.fuji-topbar-time,
+.fuji-topbar-time div {
+    white-space: nowrap;
+}
+
+.fuji-topbar-time>i {
+    font-size: 20px;
+    color: var(--fuji-primary);
+    flex-shrink: 0;
+}
+
+.fuji-topbar-time-main small {
+    font-size: var(--fuji-fs-sub);
+    font-weight: 600;
+    color: var(--fuji-gray-400);
+}
+
+/* Thanh trên cùng = lưới 3 cột: [trái 220px: tiêu đề] [giữa 340px: thanh giờ] [phải: còn lại]
+   → thanh giờ luôn nằm đúng một chỗ (không dịch khi tiêu đề dài/ngắn khác nhau),
+   cột phải co giãn nên số liệu + đồng hồ không bị bóp. */
+.fuji-topbar-left {
+    grid-column: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.fuji-topbar-hours {
+    grid-column: 2;
+}
+
+.fuji-topbar-end {
+    grid-column: 3;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+    min-width: 0;
+}
+
+.fuji-topbar-divider {
+    width: 1px;
+    height: 28px;
+    background: var(--staff-border);
+    flex-shrink: 0;
+}
+
+/* ── Giờ mở cửa ── */
+.fuji-topbar-hours {
+    width: 340px;
+    flex-shrink: 0;
+    visibility: visible;
+}
+
+.fuji-topbar-hours.is-ready {
+    visibility: visible;
+}
+
+.fuji-topbar-hours-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--fuji-fs-sub);
+    color: var(--fuji-gray-600);
+    margin-bottom: 6px;
+    white-space: nowrap;
+}
+
+.fuji-topbar-hours-top b {
+    color: var(--fuji-gray-900);
+}
+
+.fuji-topbar-hours-range {
+    color: var(--fuji-gray-900);
+    font-weight: 600;
+}
+
+.fuji-topbar-hours-bar {
+    position: relative;
+    height: 6px;
+    border-radius: var(--fuji-radius-pill);
+    background: var(--fuji-gray-200);
+}
+
+.fuji-topbar-hours-bar i {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 0;
+    border-radius: var(--fuji-radius-pill);
+    background: var(--fuji-primary-gradient);
+    transition: width .6s ease;
+}
+
+.fuji-topbar-hours-bar b {
+    position: absolute;
+    top: -3px;
+    left: 0;
+    width: 12px;
+    height: 12px;
+    margin-left: -6px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    background: var(--fuji-white);
+    border: 3px solid var(--fuji-primary);
+    transition: left .6s ease;
+}
+
+/* ── Số liệu nhanh ── */
+.fuji-topbar-stats {
+    display: flex;
+    gap: 10px;
+    visibility: visible;
+}
+
+.fuji-topbar-stats.is-ready {
+    visibility: visible;
+}
+
+.fuji-topbar-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--fuji-gray-100);
+    border-radius: var(--fuji-radius-pill);
+    padding: 6px 14px;
+    font-size: var(--fuji-fs-sub);
+    font-weight: 600;
+    color: var(--fuji-gray-900);
+    white-space: nowrap;
+}
+
+.fuji-topbar-pill b {
+    font-size: var(--fuji-fs-body);
+}
+
+.fuji-topbar-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: var(--fuji-gray-300);
+}
+
+.fuji-topbar-dot.is-ok {
+    background: var(--fuji-success);
+}
+
+.fuji-topbar-dot.is-primary {
+    background: var(--fuji-primary);
+}
+
+/* Màn hẹp: bỏ thanh giờ mở cửa để thanh không chật */
+@media (max-width: 1299.98px) {
+    .fuji-topbar {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .fuji-topbar-hours {
+        display: none;
+    }
+
+    .fuji-topbar-end {
+        grid-column: 2;
+    }
+}
+
+.fuji-topbar-btn:hover {
+    background: var(--staff-bg);
+    color: var(--staff-text);
+}
+
+/* ════════════════════════════════════════
+   PAGE CONTENT
+════════════════════════════════════════ */
+.fuji-main-content {
+    flex: 1;
+    padding: 28px 28px 40px;
+}
+
+.fuji-page-header-staff {
+    margin-bottom: 24px;
+}
+
+.fuji-page-header-staff h1 {
+    font-size: var(--fuji-fs-title);
+    font-weight: 700;
+    color: var(--staff-text);
+    margin: 0 0 4px;
+}
+
+.fuji-page-header-staff p {
+    font-size: var(--fuji-fs-sub);
+    color: var(--staff-text-muted);
+    margin: 0;
+}
+
+/* ════════════════════════════════════════
+   STAT CARDS
+════════════════════════════════════════ */
+.fuji-stat-card {
+    background: var(--staff-card-bg);
+    border: 1px solid var(--staff-border);
+    border-radius: var(--staff-radius);
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: var(--staff-shadow);
+    transition: box-shadow var(--transition), transform var(--transition);
+    height: 100%;
+}
+
+.fuji-stat-card:hover {
+    box-shadow: var(--staff-shadow-md);
+    transform: translateY(-2px);
+}
+
+.fuji-stat-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.fuji-stat-icon--coral {
+    background: var(--fuji-coral-light);
+    color: var(--fuji-coral);
+}
+
+.fuji-stat-icon--blue {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.fuji-stat-icon--green {
+    background: #f0fdf4;
+    color: #16a34a;
+}
+
+.fuji-stat-icon--amber {
+    background: #fffbeb;
+    color: #d97706;
+}
+
+.fuji-stat-icon--red {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.fuji-stat-icon--purple {
+    background: #f5f3ff;
+    color: #7c3aed;
+}
+
+.fuji-stat-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.fuji-stat-value {
+    font-size: var(--fuji-fs-hero);
+    font-weight: 700;
+    color: var(--staff-text);
+    line-height: 1.1;
+}
+
+.fuji-stat-label {
+    font-size: var(--fuji-fs-body);
+    color: var(--staff-text-muted);
+    margin-top: 2px;
+}
+
+.fuji-stat-badge {
+    font-size: var(--fuji-fs-meta);
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-top: 6px;
+}
+
+.fuji-stat-badge--up {
+    background: #f0fdf4;
+    color: #16a34a;
+}
+
+.fuji-stat-badge--down {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.fuji-stat-badge--neu {
+    background: #f8fafc;
+    color: #64748b;
+}
+
+/* ════════════════════════════════════════
+   CONTENT CARDS
+════════════════════════════════════════ */
+.fuji-card {
+    background: var(--staff-card-bg);
+    border: 0;
+    border-radius: 16px;
+    box-shadow: var(--fuji-shadow);
+    overflow: hidden;
+}
+
+.fuji-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 20px 8px;
+    border-bottom: 0;
+    background: transparent;
+}
+
+.fuji-card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--staff-text);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.fuji-card-title i {
+    color: var(--staff-primary);
+}
+
+.fuji-card-body {
+    padding: 12px 20px 20px;
+}
+
+/* ════════════════════════════════════════
+   BOOKING STATUS BADGES
+════════════════════════════════════════ */
+.badge-confirmed {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.badge-seated {
+    background: #f0fdf4;
+    color: #16a34a;
+}
+
+.badge-cancelled {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+.badge-noshow {
+    background: #fafafa;
+    color: #64748b;
+}
+
+.fuji-status-badge {
+    font-size: var(--fuji-fs-meta);
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 20px;
+    display: inline-block;
+    white-space: nowrap;
+}
+
+/* ════════════════════════════════════════
+   TABLE STYLES
+════════════════════════════════════════ */
+.fuji-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: var(--fuji-fs-body);
+}
+
+.fuji-table thead th {
+    padding: 10px 16px;
+    background: transparent;
+    color: var(--staff-text-muted);
+    font-weight: 600;
+    font-size: var(--fuji-fs-meta);
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    border-bottom: 1px solid #f1f5f9;
+    white-space: nowrap;
+}
+
+.fuji-table tbody td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+    color: var(--staff-text);
+}
+
+.fuji-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.fuji-table tbody tr {
+    transition: background var(--transition);
+    cursor: pointer;
+}
+
+.fuji-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* ════════════════════════════════════════
+   BUTTONS
+════════════════════════════════════════ */
+.btn-staff-primary {
+    background: var(--fuji-primary-gradient);
+    border: none;
+    color: #fff;
+    border-radius: var(--fuji-radius-pill);
+    font-weight: 600;
+    font-size: var(--fuji-fs-body);
+    padding: 9px 20px;
+    transition: opacity var(--transition), transform var(--transition);
+}
+
+.btn-staff-primary:hover {
+    color: #fff;
+    opacity: .9;
+    transform: translateY(-1px);
+}
+
+.btn-staff-primary:active {
+    transform: none;
+}
+
+.btn-staff-outline {
+    background: transparent;
+    border: 1px solid var(--staff-border);
+    color: var(--staff-text-muted);
+    border-radius: var(--fuji-radius-pill);
+    font-weight: 600;
+    font-size: var(--fuji-fs-body);
+    padding: 8px 18px;
+    transition: all var(--transition);
+}
+
+.btn-staff-outline:hover {
+    background: var(--staff-bg);
+    color: var(--staff-text);
+    border-color: #cbd5e1;
+}
+
+/* ════════════════════════════════════════
+   UPCOMING BOOKINGS LIST
+════════════════════════════════════════ */
+.fuji-booking-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.fuji-booking-row:last-child {
+    border-bottom: none;
+}
+
+.fuji-booking-row--overdue {
+    background: #fef2f2;
+    border-left: 3px solid #dc2626;
+    margin-left: -3px;
+    padding-left: 11px;
+    border-radius: 4px;
+}
+
+.fuji-booking-row--overdue .fuji-booking-time-badge {
+    background: linear-gradient(135deg, #dc2626, #991b1b);
+}
+
+.fuji-booking-row--overdue .fuji-minutes-until {
+    color: #dc2626;
+    font-weight: 600;
+}
+
+.fuji-booking-time-badge {
+    width: 54px;
+    height: 54px;
+    background: linear-gradient(135deg, var(--staff-primary), var(--staff-primary-dark));
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #fff;
+}
+
+.fuji-booking-time-badge .time {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.fuji-booking-time-badge .ampm {
+    font-size: 10px;
+    opacity: .8;
+    margin-top: 2px;
+}
+
+.fuji-booking-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.fuji-booking-guest {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--staff-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.fuji-booking-meta {
+    font-size: var(--fuji-fs-sub);
+    color: var(--staff-text-muted);
+    margin-top: 2px;
+}
+
+.fuji-booking-table-chip {
+    font-size: var(--fuji-fs-meta);
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--staff-bg);
+    border: 1px solid var(--staff-border);
+    color: var(--staff-text-muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+/* ════════════════════════════════════════
+   EMPTY STATE
+════════════════════════════════════════ */
+.fuji-empty {
+    text-align: center;
+    padding: 48px 24px;
+    color: var(--staff-text-muted);
+}
+
+.fuji-empty > i {
+    font-size: 40px;
+    opacity: .4;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.fuji-empty p {
+    font-size: 14px;
+    margin: 0;
+}
+
+/* ════════════════════════════════════════
+   RESPONSIVE
+════════════════════════════════════════ */
+@media (max-width: 991.98px) {
+    .fuji-sidebar {
+        transform: translateX(-100%);
+    }
+
+    .fuji-sidebar.open {
+        transform: translateX(0);
+        box-shadow: 4px 0 32px rgba(0, 0, 0, .3);
+    }
+
+    .fuji-main-wrapper {
+        margin-left: 0;
+    }
+
+    .fuji-topbar-toggle {
+        display: flex;
+    }
+
+    .fuji-main-content {
+        padding: 20px 16px 32px;
+    }
+}
+
+/* ════════════════════════════════════════
+   HÀI HOÀ BOOTSTRAP VỚI DESIGN SYSTEM
+   (nút cỡ nhỏ, nút xoá, badge, chữ phụ) — chỉnh cỡ ở fuji-tokens.css
+════════════════════════════════════════ */
+.btn {
+    --bs-btn-font-size: var(--fuji-fs-body);
+    --bs-btn-font-weight: 600;
+}
+
+/* cỡ nhỏ: chữ 12px, cao 32px */
+.btn-staff-primary.btn-sm,
+.btn-staff-outline.btn-sm,
+.btn-outline-danger.btn-sm {
+    font-size: var(--fuji-fs-sub);
+    padding: 6px 14px;
+    line-height: 1.5;
+}
+
+/* nút chỉ có icon (sửa / xoá): vuông 34×34 — thêm class "btn-icon" vào nút */
+.btn.btn-icon {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--fuji-radius-ctrl);
+    font-size: var(--fuji-fs-body);
+}
+
+/* nút xoá: cùng form với nút outline, chỉ khác màu */
+.btn-outline-danger {
+    --bs-btn-color: var(--fuji-danger);
+    --bs-btn-border-color: var(--staff-border);
+    --bs-btn-hover-color: var(--fuji-danger-dark);
+    --bs-btn-hover-bg: var(--fuji-danger-light);
+    --bs-btn-hover-border-color: var(--fuji-danger);
+    --bs-btn-active-color: var(--fuji-danger-dark);
+    --bs-btn-active-bg: var(--fuji-danger-light);
+    --bs-btn-active-border-color: var(--fuji-danger);
+    border-radius: var(--fuji-radius-pill);
+}
+
+/* badge xám mặc định của Bootstrap -> xám nhạt của site */
+.badge.bg-secondary {
+    background-color: var(--fuji-gray-100) !important;
+    color: var(--staff-text-muted);
+    font-size: var(--fuji-fs-meta);
+    font-weight: 600;
+}
+
+/* ════════════════════════════════════════
+   THANH CUỘN NỔI CỦA TRANG
+   Ẩn thanh cuộn gốc (không chiếm chỗ) để mọi trang rộng bằng nhau dù có cuộn hay không.
+   Thanh nổi (.fuji-sb, tạo bởi fuji-staff.js) chỉ hiện khi cuộn hoặc rê chuột sát mép phải,
+   đè lên nội dung, độ đậm 70%. Chỉnh độ đậm ở rgba(...) bên dưới.
+════════════════════════════════════════ */
+html.fuji-overlay-scroll {
+    scrollbar-width: none;
+}
+
+html.fuji-overlay-scroll::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+}
+
+.fuji-sb {
+    position: fixed;
+    top: 0;
+    right: 3px;
+    width: 8px;
+    border-radius: 4px;
+    background: rgba(71, 85, 105, .7);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .25s;
+    z-index: 2000;
+    will-change: transform;
+}
+
+.fuji-sb.is-active {
+    opacity: 1;
+    pointer-events: auto;
+    cursor: grab;
+}
+
+/* ════════════════════════════════════════
+   CHUYỂN TRANG MƯỢT (View Transitions)
+   Chia layout thành các phần có tên:
+     fuji-sidebar · fuji-topbar (thanh) · fuji-clock (đồng hồ)  → đứng yên, không nháy
+     root (nội dung trang)                                       → chuyển dịu
+   Chữ tiêu đề nằm trong thanh trên cùng nên xuất hiện ngay, không có hiệu ứng riêng.
+   Chrome/Edge 126+; trình duyệt khác tải trang như bình thường.
+════════════════════════════════════════ */
+@view-transition {
+    navigation: auto;
+}
+
+.fuji-sidebar {
+    view-transition-name: fuji-sidebar;
+}
+
+.fuji-topbar {
+    view-transition-name: fuji-topbar;
+}
+
+.fuji-topbar-time {
+    view-transition-name: fuji-clock;
+}
+
+::view-transition-group(fuji-sidebar),
+::view-transition-group(fuji-topbar),
+::view-transition-group(fuji-clock) {
+    animation-duration: 0s;
+}
+
+::view-transition-old(fuji-sidebar),
+::view-transition-old(fuji-topbar),
+::view-transition-old(fuji-clock) {
+    display: none;
+}
+
+::view-transition-new(fuji-sidebar),
+::view-transition-new(fuji-topbar),
+::view-transition-new(fuji-clock) {
+    animation: none;
+}
+
+::view-transition-group(root) {
+    animation-duration: .18s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none !important;
+    }
+}
+
+/* Topbar: chữ phụ 14px trên mọi trang */
+.fuji-topbar{--fuji-fs-sub:14px}
+
+/* Các trang thường: chữ phụ 13/14px (KHÔNG áp cho Booking list, Dashboard, Manager Dashboard, Report) */
+body[data-controller="MenuManagement"],
+body[data-controller="UserManagement"],
+body[data-controller="RestaurantSettings"],
+body[data-controller="TableManagement"],
+body[data-controller="Timeline"]{--fuji-fs-meta:13px;--fuji-fs-sub:14px}
+
+/* ── Dashboard: thang chữ thống nhất ── */
+body[data-controller="StaffDashboard"],
+body[data-controller="ManagerDashboard"]{--fuji-fs-meta:13px;--fuji-fs-sub:13px}
+
+/* Tiêu đề card */
+body :is(.fuji-flow-title,.fuji-flow-head-title,.fuji-ring-title){font-weight:600}
+
+/* Tên người / tên bàn / giờ */
+body :is(.fuji-upcoming-name,.fuji-ending-name,.fuji-alert-name,.fuji-time-chip){font-weight:600}
+
+/* Chữ nhỏ: bỏ in đậm */
+body :is(.fuji-upcoming-table,.fuji-ending-time,.fuji-flow-badge,.fuji-kpi-chip,.fuji-kpi-label,
+         .fuji-trend-legend-item,.fuji-heat-cell,.fuji-period-tabs button,
+         .fuji-alert-sub .phone,.fuji-upcoming-meta .overdue-text){font-weight:500}

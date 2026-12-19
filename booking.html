@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Book a table – Fuji Restaurant</title>
+    <link rel="icon" href="assets/img/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+JP:wght@500;900&family=Playfair+Display:ital,wght@0,500;0,700;0,800;1,700;1,800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/guest.css">
+</head>
+
+<body data-page="booking">
+    <div id="nav"></div>
+
+    <main class="book">
+        <div class="photo"><img src="assets/img/booking-smoke.jpg" alt="Salmon nigiri"></div>
+        <div class="left">
+            <div class="kj">予<span>約</span></div>
+            <div class="ichi">一期一会</div>
+            <div class="tag">
+                <h5>今宵のひととき</h5><i></i>
+                <p>Every meal happens only once.<br>Let us hold a table for you.</p>
+            </div>
+            <ul class="notes">
+                <li><span data-ic="clock" data-s="18"></span><span class="t">Your table is held for <b>2 hours</b> from
+                        the start time</span></li>
+                <li><span data-ic="phone" data-s="18"></span><span class="t">Need to change a booking? Call us
+                        directly</span></li>
+                <li><span data-ic="bell" data-s="18"></span><span class="t">We send an SMS reminder <b>3 hours</b>
+                        before your booking</span></li>
+            </ul>
+        </div>
+        <div class="right"><span class="eyebrow">一期一会 · Reserve today</span>
+            <h1>Book a <em>table</em></h1>
+            <form class="bcard" id="bform" novalidate>
+                <div class="row2">
+                    <div class="field"><label for="f-date">Date</label>
+                        <div class="in"><span data-ic="cal" data-s="18"></span><input type="date" id="f-date" required>
+                        </div>
+                        <div class="ferr"></div>
+                    </div>
+                    <div class="field"><label for="f-time">Start time</label>
+                        <div class="in"><span data-ic="clock" data-s="18"></span><select id="f-time"></select></div>
+                        <div class="ferr"></div>
+                    </div>
+                </div>
+                <div class="field"><label for="f-party">Party size</label>
+                    <div class="in"><span data-ic="users" data-s="18"></span><input type="number" id="f-party" min="1"
+                            max="12" step="1" value="2" inputmode="numeric" placeholder="Number of guests"></div>
+                    <div class="ferr"></div>
+                </div>
+                <div class="field"><label for="f-name">Full name</label>
+                    <div class="in"><span data-ic="user" data-s="18"></span><input id="f-name"
+                            placeholder="Your full name" autocomplete="name"></div>
+                    <div class="ferr"></div>
+                </div>
+                <div class="row2">
+                    <div class="field"><label for="f-phone">Phone number</label>
+                        <div class="in"><span data-ic="phone" data-s="18"></span><input id="f-phone"
+                                placeholder="0912 345 678" inputmode="tel" autocomplete="tel"></div>
+                        <div class="ferr"></div>
+                    </div>
+                    <div class="field"><label for="f-email">E-mail (optional)</label>
+                        <div class="in"><span data-ic="mail" data-s="18"></span><input id="f-email" type="email"
+                                placeholder="email@example.com"></div>
+                        <div class="ferr"></div>
+                    </div>
+                </div>
+                <div class="field"><label for="f-note">Special requests (optional)</label>
+                    <div class="in ta"><span data-ic="msg" data-s="18"></span><textarea id="f-note"
+                            placeholder="Birthday, allergies, seating preference..."></textarea></div>
+                </div>
+                <div class="sms"><span data-ic="msg" data-s="16"></span>After a successful booking you will receive an
+                    SMS confirmation immediately.</div>
+                <button class="btn btn-primary" type="submit">Confirm booking</button>
+            </form>
+        </div>
+        <div class="strip"><span><b>営業時間</b><em style="font-style:normal" data-info="hours">08:00 – 23:00</em> daily</span><span><b>電話</b><em style="font-style:normal" data-info="phone">0325 699 063</em></span><span><b>住所</b><em style="font-style:normal" data-info="address">120 Ke Ve, Dong Ngac, Hanoi</em></span></div>
+    </main>
+    <div id="footer"></div>
+    <script src="assets/js/store.js"></script>
+    <script src="assets/js/guest.js"></script>
+</body>
+
+</html>

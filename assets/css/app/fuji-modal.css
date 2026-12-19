@@ -1,0 +1,920 @@
+/* ════════════════════════════════════════════════
+   FUJI RESTAURANT – Modal style dùng chung
+   (Modal Tạo booking mới, Modal Chi tiết booking)
+   Bản bình thường — không blur/gradient, khớp theme chung của site.
+════════════════════════════════════════════════ */
+
+/* Popup KHÔNG có thanh cuộn: nội dung co theo chiều cao màn hình (clamp/vh bên dưới).
+   Riêng popup có class modal-dialog-scrollable (danh sách cột booking) vẫn cuộn như cũ. */
+.gz-modal {
+    scrollbar-width: none;
+}
+
+.gz-modal::-webkit-scrollbar {
+    display: none;
+}
+
+.gz-modal .modal-dialog:not(.modal-dialog-scrollable) .modal-content {
+    max-height: none;
+    overflow: visible;
+}
+
+.gz-modal .modal-content {
+    background: #ffffff;
+    border: 0;
+    border-radius: 16px;
+    box-shadow: var(--fuji-shadow-lg);
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+.gz-modal .modal-header {
+    border-bottom: 1px solid #e2e8f0;
+    padding: 16px 20px;
+}
+
+.gz-modal .modal-title {
+    font-weight: 700;
+    color: #1e293b;
+}
+
+#bookingDetailModal .modal-body {
+    padding: 0;
+}
+
+/* ── Utility icons (thông tin, mô tả) ── */
+.gz-icon {
+    width: 16px;
+    height: 16px;
+    stroke: #94a3b8;
+    fill: none;
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+/* ── 2-column grid (info | actions) ── */
+.gz-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 14px;
+    padding: 16px 20px 0;
+}
+
+@media (max-width: 576px) {
+    .gz-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.gz-col-title {
+    font-size: var(--fuji-fs-sub);
+    font-weight: 700;
+    color: #64748b;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    text-transform: uppercase;
+    letter-spacing: .03em;
+}
+
+/* ── Info card (bên trái) ── */
+.gz-info-card {
+    padding: 13px 14px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+}
+
+.gz-info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: var(--fuji-fs-sub);
+    padding: 6px 0;
+}
+
+.gz-info-row+.gz-info-row {
+    border-top: 1px solid #e2e8f0;
+}
+
+.gz-info-label {
+    color: #64748b;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 500;
+}
+
+.gz-info-value {
+    color: #0f172a;
+    font-weight: 500;
+    text-align: right;
+}
+
+.gz-info-value a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.gz-note-box {
+    margin-top: 8px;
+    padding: 7px 9px;
+    border-radius: 8px;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    font-size: var(--fuji-fs-sub);
+    color: #92400e;
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+/* ── Action buttons (bên phải) ── */
+.gz-action-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.gz-action-btn {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    font-size: var(--fuji-fs-sub);
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    text-decoration: none;
+    transition: background .15s ease;
+    width: 100%;
+    background: #fff;
+}
+
+.gz-action-btn:hover {
+    background: #f8fafc;
+}
+
+.gz-action-btn .gz-ico {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.gz-action-btn .gz-ico svg {
+    width: 13px;
+    height: 13px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.gz-action-btn.primary {
+    background: var(--fuji-success);
+    border-color: var(--fuji-success);
+    color: #fff;
+}
+
+.gz-action-btn.primary:hover {
+    background: var(--fuji-success-dark);
+}
+
+.gz-action-btn.primary .gz-ico {
+    background: rgba(255, 255, 255, .22);
+}
+
+.gz-action-btn.warn-solid {
+    background: var(--fuji-warning);
+    border-color: var(--fuji-warning);
+    color: #fff;
+}
+
+.gz-action-btn.warn-solid:hover {
+    background: var(--fuji-warning-dark);
+}
+
+.gz-action-btn.warn-solid .gz-ico {
+    background: rgba(255, 255, 255, .22);
+}
+
+.gz-action-btn.neutral {
+    background: #fff;
+    color: #1e293b;
+}
+
+.gz-action-btn.neutral .gz-ico {
+    background: var(--fuji-info-light);
+    color: var(--fuji-info-dark);
+}
+
+.gz-action-btn.neutral.time .gz-ico {
+    background: var(--fuji-warning-light);
+    color: var(--fuji-warning-dark);
+}
+
+.gz-action-btn.danger {
+    background: var(--fuji-danger-light);
+    border-color: #fecaca;
+    color: var(--fuji-danger-dark);
+}
+
+.gz-action-btn.danger .gz-ico {
+    background: #fee2e2;
+    color: var(--fuji-danger);
+}
+
+.gz-action-btn.danger:hover {
+    background: #fee2e2;
+}
+
+.gz-action-btn:disabled,
+.gz-action-btn.disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+/* ── Table chips ── */
+.gz-table-section {
+    padding: 14px 20px 0;
+}
+
+.gz-table-chips {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.gz-table-chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    font-size: var(--fuji-fs-sub);
+    font-weight: 600;
+    color: #334155;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+}
+
+.gz-table-chip.main {
+    border-color: var(--fuji-info);
+    color: var(--fuji-info-dark);
+    background: var(--fuji-info-light);
+}
+
+.gz-table-chip .gz-cap {
+    font-weight: 400;
+    color: #94a3b8;
+    font-size: var(--fuji-fs-meta);
+}
+
+/* ── Timeline mini ── */
+.gz-timeline-section {
+    padding: 14px 20px 20px;
+}
+
+.gz-tl-item {
+    display: flex;
+    gap: 10px;
+    padding: 6px 0;
+    font-size: var(--fuji-fs-sub);
+}
+
+.gz-tl-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-top: 4px;
+    flex-shrink: 0;
+}
+
+.gz-tl-label {
+    font-weight: 600;
+    color: #334155;
+}
+
+.gz-tl-time {
+    color: #94a3b8;
+}
+
+/* ── Cancel reason inline panel (thay vì modal lồng) ── */
+.gz-cancel-panel {
+    padding: 14px 20px 20px;
+    display: none;
+}
+
+.gz-cancel-panel.show {
+    display: block;
+}
+
+.gz-cancel-panel textarea {
+    width: 100%;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    background: #fff;
+    padding: 10px 12px;
+    font-size: var(--fuji-fs-body);
+    resize: vertical;
+}
+
+/* ── Empty state (không còn thao tác) ── */
+.gz-empty-actions {
+    text-align: center;
+    color: #94a3b8;
+    font-size: var(--fuji-fs-sub);
+    padding: 20px 12px;
+}
+
+.gz-empty-actions svg {
+    width: 26px;
+    height: 26px;
+    margin-bottom: 6px;
+}
+
+/* ══════════════════════════════════════════════
+   SUCCESS POPUP (checkmark animation) — vẫn giữ
+══════════════════════════════════════════════ */
+.gz-success-stage {
+    position: relative;
+    min-height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.gz-success-card {
+    width: 100%;
+    max-width: 320px;
+    text-align: center;
+}
+
+.gz-check-wrap {
+    width: 88px;
+    height: 88px;
+    margin: 0 auto 20px;
+    position: relative;
+}
+
+.gz-check-svg {
+    position: relative;
+    width: 88px;
+    height: 88px;
+}
+
+.gz-check-circle-bg {
+    fill: none;
+    stroke: #e2e8f0;
+    stroke-width: 5;
+}
+
+.gz-check-circle {
+    fill: none;
+    stroke: var(--fuji-success);
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-dasharray: 289;
+    stroke-dashoffset: 289;
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+    animation: gzDrawCircle .7s cubic-bezier(.65, 0, .35, 1) forwards;
+}
+
+.gz-check-mark {
+    fill: none;
+    stroke: var(--fuji-success-dark);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 40;
+    stroke-dashoffset: 40;
+    animation: gzDrawCheck .35s ease-out .55s forwards;
+}
+
+@keyframes gzDrawCircle {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes gzDrawCheck {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+.gz-success-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 6px;
+    opacity: 0;
+    animation: gzFadeUp .4s ease-out .75s forwards;
+}
+
+.gz-success-sub {
+    font-size: var(--fuji-fs-body);
+    color: #64748b;
+    margin-bottom: 22px;
+    line-height: 1.5;
+    opacity: 0;
+    animation: gzFadeUp .4s ease-out .85s forwards;
+}
+
+.gz-success-sub b {
+    color: #334155;
+}
+
+@keyframes gzFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.gz-btn-done {
+    opacity: 0;
+    animation: gzFadeUp .4s ease-out .95s forwards;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: var(--fuji-fs-body);
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+    background: var(--fuji-success);
+    transition: background .15s;
+}
+
+.gz-btn-done:hover {
+    background: var(--fuji-success-dark);
+}
+
+/* ── Dropdown tuỳ biến (thay native <select> không style được phần list) ── */
+.gz-select-wrap {
+    position: relative;
+}
+
+.gz-select-btn {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: clamp(38px, 5.6vh, 46px);
+    border: none;
+    border-radius: 999px;
+    background: var(--fuji-gray-100);
+    padding: 0 40px 0 42px;
+    font-size: var(--fuji-fs-title);
+    font-family: inherit;
+    color: #1e293b;
+    cursor: pointer;
+    text-align: left;
+    position: relative;
+}
+
+.gz-select-btn:hover {
+    background: var(--fuji-gray-150);
+}
+
+.gz-select-wrap.is-open .gz-select-btn {
+    background: #ffffff;
+    box-shadow: var(--fuji-focus-ring);
+}
+
+.gz-select-value {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.gz-select-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--fuji-gray-300);
+    font-size: 16px;
+    pointer-events: none;
+}
+
+.gz-select-caret {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--fuji-gray-400);
+    font-size: var(--fuji-fs-meta);
+    transition: transform .15s;
+    pointer-events: none;
+}
+
+.gz-select-wrap.is-open .gz-select-caret {
+    transform: translateY(-50%) rotate(180deg);
+}
+
+.gz-select-list {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: var(--fuji-shadow-lg);
+    border: 1px solid #e2e8f0;
+    max-height: 220px;
+    overflow-y: auto;
+    padding: 6px;
+    z-index: 50;
+    display: none;
+}
+
+.gz-select-wrap.is-open .gz-select-list {
+    display: block;
+}
+
+.gz-select-option {
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: var(--fuji-fs-body);
+    cursor: pointer;
+    color: #1e293b;
+}
+
+.gz-select-option:hover {
+    background: var(--fuji-coral-light);
+    color: var(--fuji-coral);
+}
+
+.gz-select-option.is-selected {
+    background: var(--fuji-coral-light);
+    color: var(--fuji-coral);
+    font-weight: 600;
+}
+
+/* ════════════════════════════════════════════════
+   POPUP CHI TIẾT BOOKING (gzd-*) — thiết kế "Bản 4":
+   thanh các bước ngang, ô thông tin, thanh thao tác dưới cùng.
+   Markup: Views/Staff/BookingManagement/_DetailFormPartial.cshtml
+════════════════════════════════════════════════ */
+.gzd-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: clamp(12px, 2.2vh, 18px) 22px clamp(8px, 1.4vh, 14px);
+}
+
+.gzd-head-main {
+    min-width: 0;
+    flex: 1;
+}
+
+.gzd-title {
+    font-size: var(--fuji-fs-title);
+    font-weight: 700;
+    color: var(--fuji-gray-900);
+}
+
+.gzd-meta b {
+    font-weight: 500;
+}
+
+.gzd-meta {
+    margin-top: 2px;
+    font-size: var(--fuji-fs-sub);
+    font-weight: 500;
+    color: var(--fuji-gray-900);
+}
+
+.gzd-close {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--fuji-gray-100);
+    color: var(--fuji-gray-600);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--fuji-fs-sub);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.gzd-close:hover {
+    background: var(--fuji-gray-200);
+}
+
+.gzd-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--fuji-fs-meta);
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: var(--fuji-radius-pill);
+    white-space: nowrap;
+}
+
+.gzd-chip-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.gzd-chip.is-due {
+    background: var(--fuji-primary-light);
+    color: var(--fuji-primary);
+}
+
+.gzd-chip.is-ok {
+    background: var(--fuji-success-light);
+    color: #15803d;
+}
+
+.gzd-chip.is-sit {
+    background: var(--fuji-warning-light);
+    color: #b45309;
+}
+
+.gzd-chip.is-bad {
+    background: var(--fuji-danger-light);
+    color: var(--fuji-danger-dark);
+}
+
+.gzd-chip.is-mute {
+    background: var(--fuji-gray-100);
+    color: var(--fuji-gray-700);
+}
+
+.gzd-body {
+    padding: 0 22px clamp(12px, 2.2vh, 20px);
+}
+
+/* ── Thanh các bước ── */
+.gzd-steps {
+    display: flex;
+    align-items: flex-start;
+    padding: 2px 0 clamp(8px, 1.8vh, 16px);
+}
+
+.gzd-step {
+    flex: 1;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    text-align: center;
+    font-size: var(--fuji-fs-meta);
+    font-weight: 500;
+    color: var(--fuji-gray-600);
+}
+
+.gzd-step small {
+    font-size: var(--fuji-fs-meta);
+    font-weight: 500;
+    color: var(--fuji-gray-400);
+}
+
+.gzd-dot {
+    position: relative;
+    z-index: 1;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--fuji-gray-200);
+    color: var(--fuji-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--fuji-fs-meta);
+    font-weight: 700;
+}
+
+.gzd-step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    width: 100%;
+    height: 2px;
+    background: var(--fuji-gray-200);
+}
+
+.gzd-step.is-done,
+.gzd-step.is-now {
+    color: var(--fuji-gray-900);
+}
+
+.gzd-step.is-done .gzd-dot {
+    background: var(--fuji-success-dark);
+}
+
+.gzd-step.is-done:not(:last-child)::after {
+    background: var(--fuji-success-dark);
+}
+
+.gzd-step.is-now .gzd-dot {
+    background: var(--fuji-primary);
+    box-shadow: 0 0 0 3px var(--fuji-primary-light);
+}
+
+.gzd-step.is-bad {
+    color: var(--fuji-danger-dark);
+}
+
+.gzd-step.is-bad .gzd-dot {
+    background: var(--fuji-danger);
+}
+
+.gzd-step.is-mute {
+    color: var(--fuji-gray-700);
+}
+
+.gzd-step.is-mute .gzd-dot {
+    background: var(--fuji-gray-600);
+}
+
+/* ── Ô thông tin ── */
+.gzd-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(6px, 1.2vh, 10px);
+}
+
+.gzd-tile {
+    background: var(--fuji-gray-100);
+    border-radius: var(--fuji-radius);
+    padding: clamp(6px, 1.2vh, 10px) 14px;
+    min-width: 0;
+}
+
+.gzd-wide {
+    grid-column: 1 / 3;
+}
+
+.gzd-tile small {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 2px;
+    font-size: var(--fuji-fs-meta);
+    font-weight: 500;
+    color: var(--fuji-gray-600);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+}
+
+.gzd-tile b {
+    font-size: var(--fuji-fs-body);
+    font-weight: 500;
+    color: var(--fuji-gray-900);
+    overflow-wrap: anywhere;
+}
+
+.gzd-tile b.gzd-normal {
+    font-weight: 500;
+}
+
+.gzd-tile b a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.gzd-sub {
+    margin-left: 6px;
+    font-size: var(--fuji-fs-sub);
+    font-weight: 500;
+    color: var(--fuji-gray-600);
+}
+
+/* Ô chia đôi bằng đường kẻ dọc (Bàn được xếp | Vị trí) */
+.gzd-split {
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    gap: 16px;
+    align-items: stretch;
+}
+
+.gzd-vline {
+    display: block;
+    width: 1px;
+    background: #d5dae1;
+}
+
+/* ── Lý do huỷ / no-show ── */
+.gzd-note {
+    margin-top: clamp(6px, 1.2vh, 10px);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: clamp(6px, 1.2vh, 10px) 14px;
+    border-radius: var(--fuji-radius);
+    background: var(--fuji-gray-100);
+    font-size: var(--fuji-fs-body);
+    color: var(--fuji-gray-900);
+}
+
+.gzd-note i {
+    margin-top: 2px;
+    color: var(--fuji-gray-600);
+}
+
+.gzd-note small {
+    display: block;
+    margin-bottom: 2px;
+    font-size: var(--fuji-fs-meta);
+    font-weight: 500;
+    color: var(--fuji-gray-600);
+    text-transform: uppercase;
+    letter-spacing: .06em;
+}
+
+/* ── Thanh thao tác ── */
+.gzd-foot {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: clamp(10px, 1.8vh, 14px) 22px;
+    border-top: 1px solid #f1f5f9;
+}
+
+.gzd-spacer {
+    flex: 1;
+}
+
+.gzd-end {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--fuji-fs-sub);
+    color: var(--fuji-gray-600);
+}
+
+.gzd-btn {
+    height: clamp(34px, 5.6vh, 40px);
+    padding: 0 16px;
+    border-radius: var(--fuji-radius-pill);
+    border: 1px solid var(--fuji-gray-200);
+    background: var(--fuji-white);
+    color: var(--fuji-gray-900);
+    font-family: inherit;
+    font-size: var(--fuji-fs-body);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .15s, border-color .15s, opacity .15s;
+}
+
+.gzd-btn:hover {
+    background: var(--fuji-gray-100);
+}
+
+.gzd-btn:disabled {
+    opacity: .6;
+    cursor: default;
+}
+
+.gzd-btn.is-danger {
+    border-color: #fecaca;
+    color: var(--fuji-danger);
+}
+
+.gzd-btn.is-danger:hover {
+    background: var(--fuji-danger-light);
+}
+
+.gzd-btn.is-primary {
+    border: 0;
+    background: var(--fuji-primary-gradient);
+    color: var(--fuji-white);
+    box-shadow: var(--fuji-shadow-primary);
+}
+
+.gzd-btn.is-primary:hover {
+    opacity: .92;
+}
+
+.modal{--fuji-fs-meta:13px;--fuji-fs-sub:14px}
